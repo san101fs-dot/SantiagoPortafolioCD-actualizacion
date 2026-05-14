@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tarea 02 – Lenguajes de Diseño y Programación</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Raleway:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --azul-oscuro:  #0a1628;
+      --azul-medio:   #0d2b5e;
+      --azul-vivo:    #1a4fa0;
+      --azul-claro:   #3a7bd5;
+      --azul-acento:  #5ba3f5;
+      --azul-suave:   #a8cef5;
+      --hueso:        #f5f0e8;
+      --blanco:       #ffffff;
+      --negro:        #1a1a1a;
+      --gris-texto:   #444;
+      --gris-claro:   #888;
+
+      /* categorías */
+      --color-web:      #1a4fa0;
+      --color-web-bg:   #e6f1fb;
+      --color-web-text: #0c447c;
+      --color-desk:     #0f6e56;
+      --color-desk-bg:  #e1f5ee;
+      --color-desk-text:#085041;
+      --color-design:   #993556;
+      --color-design-bg:#fbeaf0;
+      --color-design-text:#72243e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--hueso);
+      color: var(--negro);
+    }
+
+    /* ─── BOTÓN ATRÁS ──────────────────────────────── */
+    .btn-back {
+      position: fixed;
+      top: 1.4rem; left: 1.4rem;
+      z-index: 100;
+      display: flex; align-items: center; gap: .45rem;
+      padding: .5rem 1rem .5rem .7rem;
+      background: rgba(10,22,40,.75);
+      border: 1px solid rgba(91,163,245,.3);
+      border-radius: 50px;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      transition: background .25s, border-color .25s, transform .2s;
+    }
+    .btn-back:hover { background: rgba(26,79,160,.7); border-color: var(--azul-acento); transform: translateX(-3px); }
+    .btn-back svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ─── HERO ─────────────────────────────────────── */
+    .hero {
+      min-height: 72vh;
+      background:
+        radial-gradient(ellipse at 80% 30%, rgba(26,79,160,.3) 0%, transparent 55%),
+        linear-gradient(150deg, #071020 0%, #0a1e40 50%, #0d2b5e 100%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 5rem 5% 3.5rem;
+      position: relative; overflow: hidden;
+    }
+
+    /* patrón de puntos */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(91,163,245,.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    /* línea diagonal decorativa */
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 2px; height: 200%;
+      background: linear-gradient(to bottom, transparent, rgba(91,163,245,.15), transparent);
+      transform: rotate(30deg);
+      right: 22%; top: -50%;
+      pointer-events: none;
+    }
+
+    .hero-numero {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(6rem,14vw,11rem);
+      font-weight: 900;
+      color: rgba(91,163,245,.08);
+      line-height: 1;
+      position: absolute; top: 1rem; left: 3%;
+      pointer-events: none; user-select: none;
+    }
+
+    .breadcrumb {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--azul-suave); margin-bottom: 1.2rem; opacity: .8;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .breadcrumb span { color: rgba(255,255,255,.3); }
+
+    .hero-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .68rem; letter-spacing: .28em; text-transform: uppercase;
+      color: var(--azul-acento); margin-bottom: .9rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 900; color: #fff; line-height: 1.08;
+      margin-bottom: .6rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--azul-acento); }
+
+    .hero-sub {
+      font-size: .95rem; color: rgba(255,255,255,.5);
+      font-weight: 300; max-width: 540px; line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .hero-pills {
+      display: flex; gap: .7rem; flex-wrap: wrap;
+    }
+    .pill {
+      padding: .35rem .9rem;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .7rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .pill-web    { background: rgba(26,79,160,.35); border: 1px solid rgba(91,163,245,.4); color: var(--azul-suave); }
+    .pill-desk   { background: rgba(15,110,86,.35); border: 1px solid rgba(29,158,117,.4); color: #9fe1cb; }
+    .pill-design { background: rgba(153,53,86,.35); border: 1px solid rgba(212,83,126,.4); color: #f4c0d1; }
+
+    /* ─── SECCIÓN TABS ─────────────────────────────── */
+    .tabs-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--azul-oscuro);
+      display: flex; gap: 0;
+      border-bottom: 2px solid rgba(91,163,245,.15);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs-nav::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      padding: 1rem 1.6rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      background: none; border: none; cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+      transition: color .2s, border-color .2s;
+    }
+    .tab-btn:hover { color: rgba(255,255,255,.75); }
+    .tab-btn.active-web    { color: var(--azul-acento); border-bottom-color: var(--azul-acento); }
+    .tab-btn.active-desk   { color: #5dcaa5; border-bottom-color: #5dcaa5; }
+    .tab-btn.active-design { color: #ed93b1; border-bottom-color: #ed93b1; }
+
+    /* ─── CONTENIDO ────────────────────────────────── */
+    .seccion-contenido {
+      display: none;
+      max-width: 1100px; margin: 0 auto;
+      padding: 3.5rem 2rem 5rem;
+    }
+    .seccion-contenido.activa { display: block; }
+
+    .seccion-intro {
+      margin-bottom: 3rem;
+    }
+    .seccion-intro .tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .65rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--azul-vivo); margin-bottom: .5rem;
+    }
+    .seccion-intro h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem; color: var(--azul-medio); margin-bottom: .8rem;
+    }
+    .seccion-intro p {
+      font-size: .95rem; line-height: 1.8; color: var(--gris-texto); max-width: 700px;
+    }
+
+    /* ─── CARD DE LENGUAJE ─────────────────────────── */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .lang-card {
+      background: var(--blanco);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 14px rgba(13,43,94,.08);
+      transition: transform .22s, box-shadow .22s;
+      display: flex; flex-direction: column;
+    }
+    .lang-card:hover { transform: translateY(-5px); box-shadow: 0 10px 32px rgba(13,43,94,.13); }
+
+    .lang-header {
+      padding: 1.4rem 1.4rem 1rem;
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+
+    .lang-logo {
+      width: 52px; height: 52px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+    }
+    .lang-logo img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+    }
+
+    .lang-info { flex: 1; }
+
+    .lang-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--negro); margin-bottom: .2rem;
+    }
+
+    .lang-año {
+      font-size: .72rem;
+      color: var(--gris-claro);
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: .05em;
+    }
+
+    .lang-badge {
+      padding: .22rem .65rem;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .62rem; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      margin-top: .35rem;
+      display: inline-block;
+    }
+
+    .badge-web    { background: var(--color-web-bg); color: var(--color-web-text); }
+    .badge-desk   { background: var(--color-desk-bg); color: var(--color-desk-text); }
+    .badge-design { background: var(--color-design-bg); color: var(--color-design-text); }
+
+    .lang-desc {
+      padding: 0 1.4rem 1rem;
+      font-size: .87rem; line-height: 1.7; color: var(--gris-texto);
+      flex: 1;
+    }
+
+    /* imagen de referencia */
+    .lang-img-wrap {
+      margin: 0 1.4rem .8rem;
+      border-radius: 8px; overflow: hidden;
+      height: 120px;
+      background: #f0f0f0;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .lang-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .img-fallback {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, #f0f4ff, #e8f0fe);
+    }
+    .img-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: .3rem .6rem;
+      background: rgba(0,0,0,.5);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .6rem; letter-spacing: .07em; text-transform: uppercase;
+    }
+
+    /* bloque de código */
+    .code-block {
+      margin: 0 1.4rem 1.4rem;
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .code-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .5rem .8rem;
+      background: rgba(255,255,255,.05);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .code-dots { display: flex; gap: 5px; }
+    .code-dots span {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+    .code-dots span:nth-child(1) { background: #ff5f57; }
+    .code-dots span:nth-child(2) { background: #ffbd2e; }
+    .code-dots span:nth-child(3) { background: #28c840; }
+
+    .code-lang-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: .6rem; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+    }
+
+    .code-block pre {
+      padding: .9rem 1rem;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    .code-block code {
+      font-family: 'Fira Code', monospace;
+      font-size: .78rem; line-height: 1.7;
+      color: #e2e8f0;
+      white-space: pre;
+    }
+
+    /* colores sintaxis */
+    .kw  { color: #c792ea; }   /* keywords */
+    .fn  { color: #82aaff; }   /* funciones */
+    .st  { color: #c3e88d; }   /* strings */
+    .cm  { color: #546e7a; font-style: italic; } /* comments */
+    .nm  { color: #f78c6c; }   /* numbers */
+    .at  { color: #ffcb6b; }   /* atributos / tags */
+    .vr  { color: #89ddff; }   /* variables */
+    .op  { color: #89ddff; }   /* operadores */
+    .tp  { color: #ffcb6b; }   /* tipos */
+    .sel { color: #f07178; }   /* selectores css */
+    .val { color: #c3e88d; }   /* valores css */
+    .pr  { color: #82aaff; }   /* propiedades css */
+
+    /* ─── FOOTER ───────────────────────────────────── */
+    footer {
+      background: var(--azul-oscuro);
+      color: rgba(255,255,255,.7);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: .82rem; line-height: 1.9;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: .04em;
+    }
+    footer strong { color: var(--azul-suave); }
+    footer .sep { margin: 0 .5rem; color: var(--azul-claro); }
+
+    @media (max-width: 600px) {
+      .lang-grid { grid-template-columns: 1fr; }
+      .hero { padding: 5rem 1.4rem 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BOTÓN ATRÁS -->
+<a class="btn-back" href="INDEX.html">
+  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  Volver al Portafolio
+</a>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-numero" aria-hidden="true">02</div>
+
+  <div class="breadcrumb">
+    Portafolio <span>/</span> Cultura Digital 2 <span>/</span> Tarea 02
+  </div>
+
+  <p class="hero-label">Fundamentos · Programación</p>
+
+  <h1>Lenguajes de<br/><em>Diseño y Programación</em></h1>
+
+  <p class="hero-sub">
+    Panorama de los principales lenguajes usados en desarrollo web, aplicaciones de escritorio y herramientas de diseño y maquetación.
+  </p>
+
+  <div class="hero-pills">
+    <span class="pill pill-web">Desarrollo Web</span>
+    <span class="pill pill-desk">Escritorio</span>
+    <span class="pill pill-design">Diseño & Maquetación</span>
+  </div>
+</header>
+
+<!-- ═══ TABS NAV ═══ -->
+<nav class="tabs-nav" id="tabsNav">
+  <button class="tab-btn active-web"    onclick="showTab('web',    this)" id="tab-web">🌐 Desarrollo Web</button>
+  <button class="tab-btn"               onclick="showTab('desk',   this)" id="tab-desk">🖥️ Escritorio</button>
+  <button class="tab-btn"               onclick="showTab('design', this)" id="tab-design">🎨 Diseño & Maquetación</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  SECCIÓN WEB                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="seccion-contenido activa" id="sec-web">
+
+  <div class="seccion-intro">
+    <p class="tag">Categoría · Desarrollo Web</p>
+    <h2>Lenguajes para la Web</h2>
+    <p>Son los lenguajes que dan vida a las páginas e interfaces que usamos diariamente en el navegador. Se dividen en lenguajes de marcado, estilos, scripting del lado cliente y lenguajes de servidor.</p>
+  </div>
+
+  <div class="lang-grid">
+
+    <!-- HTML -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" onerror="this.parentElement.innerHTML='🌐'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">HTML 5</p>
+          <p class="lang-año">Creado en 1993 · Tim Berners-Lee</p>
+          <span class="lang-badge badge-web">Marcado</span>
+        </div>
+      </div>
+      <p class="lang-desc">HyperText Markup Language es el esqueleto de toda página web. Define la estructura y el significado semántico del contenido: títulos, párrafos, imágenes, formularios y enlaces.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">🌐</div>
+        <span class="img-label">HTML define la estructura del documento</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">HTML</span>
+        </div>
+        <pre><code><span class="cm">&lt;!-- Estructura básica de HTML5 --&gt;</span>
+<span class="at">&lt;!DOCTYPE html&gt;</span>
+<span class="at">&lt;html</span> <span class="pr">lang=</span><span class="st">"es"</span><span class="at">&gt;</span>
+  <span class="at">&lt;head&gt;</span>
+    <span class="at">&lt;title&gt;</span>Mi página<span class="at">&lt;/title&gt;</span>
+  <span class="at">&lt;/head&gt;</span>
+  <span class="at">&lt;body&gt;</span>
+    <span class="at">&lt;h1&gt;</span>Hola Mundo<span class="at">&lt;/h1&gt;</span>
+    <span class="at">&lt;p&gt;</span>Cultura Digital <span class="nm">2</span><span class="at">&lt;/p&gt;</span>
+  <span class="at">&lt;/body&gt;</span>
+<span class="at">&lt;/html&gt;</span></code></pre>
+      </div>
+    </div>
+
+    <!-- CSS -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" onerror="this.parentElement.innerHTML='🎨'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">CSS 3</p>
+          <p class="lang-año">Creado en 1994 · Håkon Lie</p>
+          <span class="lang-badge badge-web">Estilos</span>
+        </div>
+      </div>
+      <p class="lang-desc">Cascading Style Sheets controla la apariencia visual: colores, tipografías, layouts, animaciones y diseño responsivo. Junto con HTML forman la base de cualquier interfaz web.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb)">🎨</div>
+        <span class="img-label">CSS estiliza y da forma visual al contenido</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">CSS</span>
+        </div>
+        <pre><code><span class="cm">/* Variables y diseño responsivo */</span>
+<span class="sel">:root</span> {
+  <span class="pr">--color-primario</span>: <span class="val">#1a4fa0</span>;
+  <span class="pr">--fuente-base</span>:   <span class="val">16px</span>;
+}
+
+<span class="sel">.tarjeta</span> {
+  <span class="pr">background</span>: <span class="val">white</span>;
+  <span class="pr">border-radius</span>: <span class="val">12px</span>;
+  <span class="pr">padding</span>: <span class="val">1.5rem</span>;
+  <span class="pr">box-shadow</span>: <span class="val">0 4px 20px</span>
+              <span class="val">rgba(0,0,0,.1)</span>;
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS" onerror="this.parentElement.innerHTML='⚡'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">JavaScript</p>
+          <p class="lang-año">Creado en 1995 · Brendan Eich</p>
+          <span class="lang-badge badge-web">Scripting</span>
+        </div>
+      </div>
+      <p class="lang-desc">El único lenguaje de programación nativo del navegador. Permite interactividad, manipulación del DOM, llamadas a APIs y, con Node.js, también ejecutarse en el servidor.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#fffde7,#fff9c4)">⚡</div>
+        <span class="img-label">JS da interactividad a la web</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">JavaScript</span>
+        </div>
+        <pre><code><span class="cm">// Función moderna con arrow syntax</span>
+<span class="kw">const</span> <span class="vr">saludar</span> = (<span class="vr">nombre</span>) <span class="op">=&gt;</span> {
+  <span class="kw">const</span> <span class="vr">msg</span> = <span class="st">`Hola, ${nombre}!`</span>;
+  <span class="fn">console</span>.<span class="fn">log</span>(<span class="vr">msg</span>);
+  <span class="kw">return</span> <span class="vr">msg</span>;
+};
+
+<span class="cm">// Fetch a una API</span>
+<span class="kw">const</span> <span class="vr">datos</span> = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="st">"/api"</span>);
+<span class="fn">saludar</span>(<span class="st">"Jordy"</span>);</code></pre>
+      </div>
+    </div>
+
+    <!-- TypeScript -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TS" onerror="this.parentElement.innerHTML='📘'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">TypeScript</p>
+          <p class="lang-año">Creado en 2012 · Microsoft</p>
+          <span class="lang-badge badge-web">Tipado</span>
+        </div>
+      </div>
+      <p class="lang-desc">Superset de JavaScript que agrega tipado estático opcional. Detecta errores en tiempo de compilación y mejora enormemente la mantenibilidad en proyectos grandes.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#e8eaf6,#c5cae9)">📘</div>
+        <span class="img-label">TypeScript: JS con tipos estáticos</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">TypeScript</span>
+        </div>
+        <pre><code><span class="cm">// Interfaces y tipos explícitos</span>
+<span class="kw">interface</span> <span class="tp">Usuario</span> {
+  <span class="vr">nombre</span>: <span class="tp">string</span>;
+  <span class="vr">edad</span>:   <span class="tp">number</span>;
+  <span class="vr">activo</span>: <span class="tp">boolean</span>;
+}
+
+<span class="kw">function</span> <span class="fn">bienvenida</span>(
+  <span class="vr">u</span>: <span class="tp">Usuario</span>
+): <span class="tp">string</span> {
+  <span class="kw">return</span> <span class="st">`Hola, ${u.nombre}`</span>;
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- PHP -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" onerror="this.parentElement.innerHTML='🐘'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">PHP</p>
+          <p class="lang-año">Creado en 1994 · Rasmus Lerdorf</p>
+          <span class="lang-badge badge-web">Backend</span>
+        </div>
+      </div>
+      <p class="lang-desc">Lenguaje de servidor que potencia el 77% de la web (WordPress, Facebook). Se incrusta dentro de HTML y se ejecuta en el servidor para generar páginas dinámicas.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#ede7f6,#d1c4e9)">🐘</div>
+        <span class="img-label">PHP genera HTML en el servidor</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">PHP</span>
+        </div>
+        <pre><code><span class="cm">// Generación de HTML dinámico</span>
+<span class="kw">&lt;?php</span>
+<span class="vr">$materias</span> = [
+  <span class="st">"Cultura Digital"</span>,
+  <span class="st">"Inteligencia Artificial"</span>
+];
+
+<span class="kw">foreach</span> (<span class="vr">$materias</span> <span class="kw">as</span> <span class="vr">$m</span>) {
+  <span class="kw">echo</span> <span class="st">"&lt;li&gt;$m&lt;/li&gt;"</span>;
+}
+<span class="kw">?&gt;</span></code></pre>
+      </div>
+    </div>
+
+    <!-- Python (web) -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" onerror="this.parentElement.innerHTML='🐍'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">Python (Web)</p>
+          <p class="lang-año">Creado en 1991 · Guido van Rossum</p>
+          <span class="lang-badge badge-web">Backend / IA</span>
+        </div>
+      </div>
+      <p class="lang-desc">Con frameworks como Django y FastAPI, Python domina el backend moderno y las APIs de IA. Su sintaxis clara lo hace ideal para principiantes y proyectos de machine learning.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">🐍</div>
+        <span class="img-label">Python es el lenguaje #1 en IA y web moderno</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">Python · FastAPI</span>
+        </div>
+        <pre><code><span class="cm"># API REST con FastAPI</span>
+<span class="kw">from</span> <span class="vr">fastapi</span> <span class="kw">import</span> <span class="tp">FastAPI</span>
+
+<span class="vr">app</span> = <span class="fn">FastAPI</span>()
+
+<span class="kw">@app</span>.<span class="fn">get</span>(<span class="st">"/saludo/{nombre}"</span>)
+<span class="kw">def</span> <span class="fn">saludo</span>(<span class="vr">nombre</span>: <span class="tp">str</span>):
+    <span class="kw">return</span> {<span class="st">"msg"</span>: <span class="st">f"Hola {nombre}"</span>}</code></pre>
+      </div>
+    </div>
+
+  </div><!-- /lang-grid web -->
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  SECCIÓN ESCRITORIO                                -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="seccion-contenido" id="sec-desk">
+
+  <div class="seccion-intro">
+    <p class="tag">Categoría · Escritorio</p>
+    <h2>Lenguajes para Aplicaciones de Escritorio</h2>
+    <p>Lenguajes usados para crear programas que se instalan y ejecutan en sistemas operativos como Windows, macOS y Linux. Priorizan rendimiento, acceso al hardware y experiencia nativa.</p>
+  </div>
+
+  <div class="lang-grid">
+
+    <!-- Python Desktop -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" onerror="this.parentElement.innerHTML='🐍'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">Python (Tkinter)</p>
+          <p class="lang-año">GUI desde 1991 · Tkinter desde 1994</p>
+          <span class="lang-badge badge-desk">Escritorio</span>
+        </div>
+      </div>
+      <p class="lang-desc">Con Tkinter o PyQt, Python permite crear interfaces gráficas de escritorio multiplataforma. Es la opción preferida para herramientas de ciencia de datos y automatización.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#e8f5e9,#a5d6a7)">🪟</div>
+        <span class="img-label">Ventana GUI creada con Python y Tkinter</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">Python · Tkinter</span>
+        </div>
+        <pre><code><span class="kw">import</span> <span class="vr">tkinter</span> <span class="kw">as</span> <span class="vr">tk</span>
+
+<span class="vr">ventana</span> = <span class="vr">tk</span>.<span class="fn">Tk</span>()
+<span class="vr">ventana</span>.<span class="fn">title</span>(<span class="st">"Mi App"</span>)
+
+<span class="vr">btn</span> = <span class="vr">tk</span>.<span class="fn">Button</span>(
+  <span class="vr">ventana</span>,
+  <span class="vr">text</span>=<span class="st">"Haz clic"</span>,
+  <span class="vr">command</span>=<span class="kw">lambda</span>: <span class="fn">print</span>(<span class="st">"¡Hola!"</span>)
+)
+<span class="vr">btn</span>.<span class="fn">pack</span>(<span class="vr">pady</span>=<span class="nm">20</span>)
+<span class="vr">ventana</span>.<span class="fn">mainloop</span>()</code></pre>
+      </div>
+    </div>
+
+    <!-- Java -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" onerror="this.parentElement.innerHTML='☕'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">Java</p>
+          <p class="lang-año">Creado en 1995 · James Gosling</p>
+          <span class="lang-badge badge-desk">Multiplataforma</span>
+        </div>
+      </div>
+      <p class="lang-desc">Famoso por "escríbelo una vez, ejecútalo en cualquier lugar". Usado en aplicaciones empresariales, Android y sistemas bancarios. Su máquina virtual JVM garantiza portabilidad.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#fff3e0,#ffccbc)">☕</div>
+        <span class="img-label">Java impulsa aplicaciones empresariales y Android</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">Java</span>
+        </div>
+        <pre><code><span class="cm">// Clase con método principal</span>
+<span class="kw">public class</span> <span class="tp">Saludo</span> {
+  <span class="kw">public static void</span> <span class="fn">main</span>(
+    <span class="tp">String</span>[] <span class="vr">args</span>
+  ) {
+    <span class="tp">String</span> <span class="vr">nombre</span> = <span class="st">"Jordy"</span>;
+    <span class="tp">System</span>.out.<span class="fn">println</span>(
+      <span class="st">"Hola, "</span> + <span class="vr">nombre</span>
+    );
+  }
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- C# -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C#" onerror="this.parentElement.innerHTML='💠'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">C# (.NET)</p>
+          <p class="lang-año">Creado en 2000 · Microsoft / Anders Hejlsberg</p>
+          <span class="lang-badge badge-desk">Windows / Unity</span>
+        </div>
+      </div>
+      <p class="lang-desc">El lenguaje principal del ecosistema Microsoft. Ideal para apps Windows con WPF o WinForms, y el lenguaje nativo de Unity para desarrollo de videojuegos.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#e8eaf6,#9fa8da)">💠</div>
+        <span class="img-label">C# es el lenguaje base de Unity y .NET</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">C#</span>
+        </div>
+        <pre><code><span class="cm">// Clase con propiedades</span>
+<span class="kw">public class</span> <span class="tp">Estudiante</span> {
+  <span class="kw">public</span> <span class="tp">string</span> <span class="vr">Nombre</span> { <span class="kw">get</span>; <span class="kw">set</span>; }
+  <span class="kw">public</span> <span class="tp">int</span>    <span class="vr">Grado</span>  { <span class="kw">get</span>; <span class="kw">set</span>; }
+
+  <span class="kw">public</span> <span class="tp">string</span> <span class="fn">Presentar</span>() {
+    <span class="kw">return</span> <span class="st">$"Soy {Nombre}, grado {Grado}"</span>;
+  }
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- C++ -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" onerror="this.parentElement.innerHTML='⚙️'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">C++</p>
+          <p class="lang-año">Creado en 1983 · Bjarne Stroustrup</p>
+          <span class="lang-badge badge-desk">Alto Rendimiento</span>
+        </div>
+      </div>
+      <p class="lang-desc">Lenguaje de bajo nivel con orientación a objetos. Es el estándar en videojuegos AAA (Unreal Engine), sistemas operativos, compiladores y software de alto rendimiento.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#fce4ec,#f48fb1)">⚙️</div>
+        <span class="img-label">C++ potencia motores de videojuegos como Unreal</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">C++</span>
+        </div>
+        <pre><code><span class="cm">// Clase con constructor</span>
+<span class="kw">#include</span> <span class="st">&lt;iostream&gt;</span>
+<span class="kw">#include</span> <span class="st">&lt;string&gt;</span>
+
+<span class="kw">class</span> <span class="tp">Saludo</span> {
+<span class="kw">public</span>:
+  <span class="tp">std::string</span> <span class="vr">nombre</span>;
+  <span class="kw">void</span> <span class="fn">decir</span>() {
+    <span class="fn">std::cout</span> <span class="op">&lt;&lt;</span> <span class="st">"Hola, "</span>
+              <span class="op">&lt;&lt;</span> <span class="vr">nombre</span>
+              <span class="op">&lt;&lt;</span> <span class="fn">std::endl</span>;
+  }
+};</code></pre>
+      </div>
+    </div>
+
+    <!-- Swift -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg" alt="Swift" onerror="this.parentElement.innerHTML='🦅'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">Swift</p>
+          <p class="lang-año">Creado en 2014 · Apple</p>
+          <span class="lang-badge badge-desk">macOS / iOS</span>
+        </div>
+      </div>
+      <p class="lang-desc">El lenguaje oficial de Apple para macOS, iOS, iPadOS y watchOS. Moderno, seguro y muy rápido. Reemplazó a Objective-C como estándar del ecosistema Apple.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#fbe9e7,#ff8a65)">🦅</div>
+        <span class="img-label">Swift es el lenguaje nativo del ecosistema Apple</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">Swift</span>
+        </div>
+        <pre><code><span class="cm">// Struct y computed property</span>
+<span class="kw">struct</span> <span class="tp">Alumno</span> {
+  <span class="kw">var</span> <span class="vr">nombre</span>: <span class="tp">String</span>
+  <span class="kw">var</span> <span class="vr">calificacion</span>: <span class="tp">Double</span>
+
+  <span class="kw">var</span> <span class="vr">aprobado</span>: <span class="tp">Bool</span> {
+    <span class="kw">return</span> <span class="vr">calificacion</span> <span class="op">&gt;=</span> <span class="nm">6.0</span>
+  }
+}
+
+<span class="kw">let</span> <span class="vr">a</span> = <span class="fn">Alumno</span>(
+  <span class="vr">nombre</span>: <span class="st">"Jordy"</span>,
+  <span class="vr">calificacion</span>: <span class="nm">9.5</span>
+)</code></pre>
+      </div>
+    </div>
+
+    <!-- Kotlin -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" alt="Kotlin" onerror="this.parentElement.innerHTML='📱'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">Kotlin</p>
+          <p class="lang-año">Creado en 2011 · JetBrains</p>
+          <span class="lang-badge badge-desk">Android / Desktop</span>
+        </div>
+      </div>
+      <p class="lang-desc">Lenguaje oficial de Android desde 2017. Moderno, conciso y 100% interoperable con Java. También puede usarse en backend con Ktor y en apps de escritorio multiplataforma.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#e8eaf6,#7986cb)">📱</div>
+        <span class="img-label">Kotlin es el estándar para apps Android modernas</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">Kotlin</span>
+        </div>
+        <pre><code><span class="cm">// Data class y null safety</span>
+<span class="kw">data class</span> <span class="tp">Tarea</span>(
+  <span class="kw">val</span> <span class="vr">titulo</span>: <span class="tp">String</span>,
+  <span class="kw">val</span> <span class="vr">hecha</span>: <span class="tp">Boolean</span> = <span class="kw">false</span>
+)
+
+<span class="kw">fun</span> <span class="fn">main</span>() {
+  <span class="kw">val</span> <span class="vr">t</span> = <span class="fn">Tarea</span>(<span class="st">"Estudiar IA"</span>)
+  <span class="fn">println</span>(<span class="st">"${t.titulo}: ${t.hecha}"</span>)
+}</code></pre>
+      </div>
+    </div>
+
+  </div><!-- /lang-grid desk -->
+</section>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  SECCIÓN DISEÑO & MAQUETACIÓN                     -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="seccion-contenido" id="sec-design">
+
+  <div class="seccion-intro">
+    <p class="tag">Categoría · Diseño & Maquetación</p>
+    <h2>Lenguajes de Diseño y Maquetación</h2>
+    <p>Lenguajes y herramientas especializados en crear interfaces visuales, sistemas de estilos y documentos de alta calidad tipográfica. Son esenciales en el flujo de trabajo de diseño digital.</p>
+  </div>
+
+  <div class="lang-grid">
+
+    <!-- SASS/SCSS -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg" alt="SASS" onerror="this.parentElement.innerHTML='💅'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">SASS / SCSS</p>
+          <p class="lang-año">Creado en 2006 · Hampton Catlin</p>
+          <span class="lang-badge badge-design">CSS Avanzado</span>
+        </div>
+      </div>
+      <p class="lang-desc">Preprocesador que extiende CSS con variables, anidamiento, mixins y funciones. Se compila a CSS puro. SCSS usa sintaxis similar a CSS normal y es el más popular.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#fce4ec,#f48fb1)">💅</div>
+        <span class="img-label">SCSS compila a CSS estándar del navegador</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">SCSS</span>
+        </div>
+        <pre><code><span class="cm">// Variables y nesting</span>
+<span class="vr">$azul-primario</span>: <span class="val">#1a4fa0</span>;
+<span class="vr">$radio</span>:         <span class="val">12px</span>;
+
+<span class="sel">.boton</span> {
+  <span class="pr">background</span>: <span class="vr">$azul-primario</span>;
+  <span class="pr">border-radius</span>: <span class="vr">$radio</span>;
+
+  <span class="sel">&:hover</span> {
+    <span class="pr">background</span>: <span class="fn">darken</span>(
+      <span class="vr">$azul-primario</span>, <span class="nm">10%</span>
+    );
+  }
+}</code></pre>
+      </div>
+    </div>
+
+    <!-- Tailwind CSS -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind" onerror="this.parentElement.innerHTML='🌊'"/>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">Tailwind CSS</p>
+          <p class="lang-año">Creado en 2017 · Adam Wathan</p>
+          <span class="lang-badge badge-design">Utilidades</span>
+        </div>
+      </div>
+      <p class="lang-desc">Framework de CSS basado en clases de utilidad. En lugar de escribir CSS personalizado, aplicas clases predefinidas directamente en el HTML. Revolucionó el diseño de componentes.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#e0f7fa,#80deea)">🌊</div>
+        <span class="img-label">Tailwind aplica estilos directo en el HTML</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">Tailwind CSS</span>
+        </div>
+        <pre><code><span class="cm">&lt;!-- Clases de utilidad en HTML --&gt;</span>
+<span class="at">&lt;div</span> <span class="pr">class=</span><span class="st">"flex items-center
+       gap-4 p-6 rounded-xl
+       bg-white shadow-lg
+       hover:shadow-xl
+       transition-shadow"</span><span class="at">&gt;</span>
+
+  <span class="at">&lt;h2</span> <span class="pr">class=</span><span class="st">"text-xl font-bold
+            text-blue-800"</span><span class="at">&gt;</span>
+    Cultura Digital
+  <span class="at">&lt;/h2&gt;</span>
+<span class="at">&lt;/div&gt;</span></code></pre>
+      </div>
+    </div>
+
+    <!-- LaTeX -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo" style="background:#2c3e50; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+          <span style="color:#fff; font-size:.85rem; font-family:serif; font-weight:700; letter-spacing:-.02em; padding: .2rem .3rem;">L<sup style="font-size:.55rem;vertical-align:super">A</sup>T<sub style="font-size:.55rem;vertical-align:sub">E</sub>X</span>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">LaTeX</p>
+          <p class="lang-año">Creado en 1984 · Leslie Lamport</p>
+          <span class="lang-badge badge-design">Documentos</span>
+        </div>
+      </div>
+      <p class="lang-desc">Sistema de maquetación de documentos científicos y académicos. Produce la tipografía más precisa disponible. Estándar en universidades, física, matemáticas y editoriales.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#eceff1,#b0bec5)">📄</div>
+        <span class="img-label">LaTeX genera documentos académicos de calidad editorial</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">LaTeX</span>
+        </div>
+        <pre><code><span class="cm">% Documento académico básico</span>
+<span class="at">\documentclass</span>{<span class="vr">article</span>}
+<span class="at">\title</span>{<span class="st">Cultura Digital 2</span>}
+<span class="at">\author</span>{<span class="st">Jordy Chirino</span>}
+
+<span class="at">\begin</span>{<span class="vr">document</span>}
+<span class="at">\maketitle</span>
+
+Fórmula: <span class="at">\[</span>
+  <span class="fn">E = mc^{2}
+</span><span class="at">\]</span>
+
+<span class="at">\end</span>{<span class="vr">document</span>}</code></pre>
+      </div>
+    </div>
+
+    <!-- Markdown -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo" style="background:#083fa1; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+          <svg width="30" height="20" viewBox="0 0 208 128" fill="white"><rect width="198" height="118" x="5" y="5" rx="10" fill="none" stroke="white" stroke-width="10"/><path d="M30 98V30h20l20 25 20-25h20v68H90V59L70 84 50 59v39zm125-68v39l-20-24v29H115V30h20l20 25z"/></svg>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">Markdown</p>
+          <p class="lang-año">Creado en 2004 · John Gruber</p>
+          <span class="lang-badge badge-design">Documentación</span>
+        </div>
+      </div>
+      <p class="lang-desc">Lenguaje de marcado ligero con sintaxis de texto plano. Se convierte a HTML automáticamente. Usado en READMEs de GitHub, documentación técnica, blogs y este mismo portafolio.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#f3e5f5,#ce93d8)">📝</div>
+        <span class="img-label">Markdown es el estándar de documentación técnica</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">Markdown</span>
+        </div>
+        <pre><code><span class="cm"># Portafolio Cultura Digital 2</span>
+
+<span class="kw">## Inteligencia Artificial</span>
+
+Lenguajes principales:
+- <span class="at">**HTML**</span> — estructura web
+- <span class="at">**CSS**</span>  — estilos visuales
+- <span class="at">**JS**</span>   — interactividad
+
+> _by Jordy Chirino Balcazar_
+
+<span class="vr">![Logo](imagen.png)</span></code></pre>
+      </div>
+    </div>
+
+    <!-- XML / SVG -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo" style="background:#e67e22; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+          <span style="color:#fff; font-family:monospace; font-size:.8rem; font-weight:700;">&lt;/&gt;</span>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">XML / SVG</p>
+          <p class="lang-año">XML 1998 · SVG 2001 · W3C</p>
+          <span class="lang-badge badge-design">Datos / Gráficos</span>
+        </div>
+      </div>
+      <p class="lang-desc">XML es un lenguaje de marcado para estructurar datos. SVG (Scalable Vector Graphics) es su especialización para gráficos vectoriales que escalan sin pérdida de calidad a cualquier resolución.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#fff8e1,#ffe082)">🔷</div>
+        <span class="img-label">SVG crea gráficos vectoriales escalables en la web</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">SVG</span>
+        </div>
+        <pre><code><span class="cm">&lt;!-- Gráfico vectorial SVG --&gt;</span>
+<span class="at">&lt;svg</span> <span class="pr">viewBox=</span><span class="st">"0 0 100 100"</span>
+     <span class="pr">xmlns=</span><span class="st">"http://www.w3.org/2000/svg"</span><span class="at">&gt;</span>
+
+  <span class="at">&lt;circle</span>
+    <span class="pr">cx=</span><span class="st">"50"</span> <span class="pr">cy=</span><span class="st">"50"</span> <span class="pr">r=</span><span class="st">"40"</span>
+    <span class="pr">fill=</span><span class="st">"#1a4fa0"</span>
+    <span class="pr">stroke=</span><span class="st">"#5ba3f5"</span>
+    <span class="pr">stroke-width=</span><span class="st">"2"</span><span class="at">/&gt;</span>
+
+  <span class="at">&lt;text</span> <span class="pr">x=</span><span class="st">"50"</span> <span class="pr">y=</span><span class="st">"55"</span>
+        <span class="pr">text-anchor=</span><span class="st">"middle"</span>
+        <span class="pr">fill=</span><span class="st">"white"</span><span class="at">&gt;</span>CD2<span class="at">&lt;/text&gt;</span>
+<span class="at">&lt;/svg&gt;</span></code></pre>
+      </div>
+    </div>
+
+    <!-- JSON -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo" style="background:#333; border-radius:10px; display:flex; align-items:center; justify-content:center;">
+          <span style="color:#f0db4f; font-family:monospace; font-size:.8rem; font-weight:700;">{ }</span>
+        </div>
+        <div class="lang-info">
+          <p class="lang-name">JSON</p>
+          <p class="lang-año">Popularizado c. 2001 · Douglas Crockford</p>
+          <span class="lang-badge badge-design">Datos / Config.</span>
+        </div>
+      </div>
+      <p class="lang-desc">JavaScript Object Notation. El formato universal de intercambio de datos en APIs, configuración de proyectos y comunicación entre servicios web. Ligero, legible y soportado en todos los lenguajes.</p>
+      <div class="lang-img-wrap">
+        <div class="img-fallback" style="background:linear-gradient(135deg,#212121,#424242)">🗂️</div>
+        <span class="img-label">JSON es el formato universal de APIs y configuración</span>
+      </div>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+          <span class="code-lang-tag">JSON</span>
+        </div>
+        <pre><code><span class="cm">// Estructura de datos de portafolio</span>
+{
+  <span class="pr">"materia"</span>: <span class="st">"Cultura Digital 2"</span>,
+  <span class="pr">"especialidad"</span>: <span class="st">"IA"</span>,
+  <span class="pr">"alumno"</span>: {
+    <span class="pr">"nombre"</span>: <span class="st">"Jordy"</span>,
+    <span class="pr">"grado"</span>: <span class="nm">2</span>
+  },
+  <span class="pr">"tareas"</span>: [
+    <span class="st">"Tim Berners-Lee"</span>,
+    <span class="st">"Lenguajes"</span>
+  ]
+}</code></pre>
+      </div>
+    </div>
+
+  </div><!-- /lang-grid design -->
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>
+    <strong>Escuela:</strong> CBTIS 144
+    <span class="sep">·</span>
+    <strong>Especialidad:</strong> Inteligencia Artificial
+  </p>
+  <p>
+    <strong>Creado por:</strong> Santiago Fonseca Sanchez
+    <span class="sep">·</span>
+    Cultura Digital 2 &copy; 2026
+  </p>
+</footer>
+
+<script>
+  function showTab(cat, btn) {
+    document.querySelectorAll('.seccion-contenido').forEach(s => s.classList.remove('activa'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.className = 'tab-btn');
+    document.getElementById('sec-' + cat).classList.add('activa');
+    btn.className = 'tab-btn active-' + cat;
+    window.scrollTo({ top: document.getElementById('tabsNav').offsetTop - 1, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>

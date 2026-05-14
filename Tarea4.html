@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tarea 04 – Guía Completa CSS3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Raleway:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ─────────────────────────────────────────
+       SISTEMA DE DISEÑO – TEMA OSCURO DIFERENCIADO
+       La guía de CSS usa tema oscuro para diferenciarse
+       visualmente de la guía de HTML (tema claro).
+    ───────────────────────────────────────── */
+    :root {
+      --bg-base:        #0d0f14;
+      --bg-card:        #131720;
+      --bg-card2:       #1a1f2e;
+      --bg-sidebar:     #0a0c10;
+      --border:         rgba(255,255,255,.07);
+      --border-hover:   rgba(255,255,255,.14);
+      --text-prim:      #e8eaf2;
+      --text-sec:       #8891a8;
+      --text-muted:     #525869;
+      --accent-cyan:    #00c9b1;
+      --accent-violet:  #8b6fff;
+      --accent-amber:   #f0a500;
+      --accent-rose:    #f0607a;
+      --accent-green:   #3ed68a;
+      --sidebar-w:      272px;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--bg-base);
+      color: var(--text-prim);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* ─── BOTÓN ATRÁS ──────────────────────── */
+    .btn-back {
+      position: fixed; top: 1.2rem; left: 1.2rem; z-index: 300;
+      display: flex; align-items: center; gap: .4rem;
+      padding: .45rem .9rem .45rem .6rem;
+      background: rgba(0,201,177,.12);
+      border: 1px solid rgba(0,201,177,.3); border-radius: 50px;
+      color: var(--accent-cyan); text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      backdrop-filter: blur(12px);
+      transition: background .2s, transform .2s, border-color .2s;
+    }
+    .btn-back:hover { background: rgba(0,201,177,.22); border-color: var(--accent-cyan); transform: translateX(-3px); }
+    .btn-back svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ─── HERO ─────────────────────────────── */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 5.5rem 5% 3.5rem;
+      background: var(--bg-base);
+      border-bottom: 1px solid var(--border);
+    }
+    /* gradiente mesh */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 10% 80%, rgba(139,111,255,.18) 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 15%, rgba(0,201,177,.14) 0%, transparent 40%),
+        radial-gradient(ellipse at 50% 50%, rgba(240,96,122,.07) 0%, transparent 60%);
+    }
+    /* grid punteada */
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .hero-inner { position: relative; z-index: 2; }
+
+    .breadcrumb {
+      font-family: 'Montserrat', sans-serif; font-size: .65rem;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .breadcrumb span { color: rgba(255,255,255,.12); }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .28rem .8rem;
+      background: rgba(0,201,177,.1); border: 1px solid rgba(0,201,177,.25);
+      border-radius: 50px; margin-bottom: 1rem;
+      font-family: 'Montserrat', sans-serif; font-size: .65rem;
+      font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+    .hero-badge::before { content: '●'; font-size: .5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800; line-height: 1.04;
+      color: var(--text-prim); margin-bottom: .7rem;
+      letter-spacing: -.02em;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, var(--accent-cyan) 0%, var(--accent-violet) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: .97rem; color: var(--text-sec);
+      max-width: 550px; line-height: 1.65; margin-bottom: 2.2rem;
+    }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+    }
+    .stat { display: flex; flex-direction: column; gap: .12rem; }
+    .stat-n {
+      font-family: 'Syne', sans-serif; font-size: 2rem;
+      font-weight: 800; line-height: 1;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-l {
+      font-family: 'Montserrat', sans-serif; font-size: .62rem;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted);
+    }
+
+    /* ─── LAYOUT ───────────────────────────── */
+    .layout { display: flex; flex: 1; align-items: flex-start; }
+
+    /* ─── SIDEBAR ──────────────────────────── */
+    .sidebar {
+      width: var(--sidebar-w); flex-shrink: 0;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      position: sticky; top: 0;
+      height: 100vh; overflow-y: auto;
+      scrollbar-width: thin; scrollbar-color: rgba(0,201,177,.15) transparent;
+    }
+    .sidebar::-webkit-scrollbar { width: 3px; }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(0,201,177,.2); }
+
+    .sb-header {
+      padding: 1.3rem 1.1rem .9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .sb-title {
+      font-family: 'Montserrat', sans-serif; font-size: .6rem;
+      letter-spacing: .22em; text-transform: uppercase; color: var(--accent-cyan);
+      margin-bottom: .3rem;
+    }
+    .sb-sub { font-size: .75rem; color: var(--text-muted); }
+
+    .sb-group { padding: .5rem 0; border-bottom: 1px solid rgba(255,255,255,.03); }
+    .sb-group-label {
+      padding: .55rem 1.1rem .2rem;
+      font-family: 'Montserrat', sans-serif; font-size: .56rem;
+      letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted);
+    }
+
+    .sb-link {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .4rem 1.1rem;
+      font-family: 'Montserrat', sans-serif; font-size: .74rem;
+      color: var(--text-muted); text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: color .15s, background .15s;
+    }
+    .sb-link:hover { color: var(--text-prim); background: rgba(255,255,255,.03); }
+    .sb-link.active { color: var(--accent-cyan); border-left-color: var(--accent-cyan); background: rgba(0,201,177,.05); }
+    .sb-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .45; flex-shrink: 0; }
+    .sb-link.active .sb-dot { opacity: 1; }
+
+    /* ─── CONTENIDO ────────────────────────── */
+    .main-content {
+      flex: 1; min-width: 0;
+      padding: 3rem 3.2rem 6rem;
+      max-width: 900px;
+    }
+
+    /* ─── SECCIONES ────────────────────────── */
+    .gs {
+      margin-bottom: 5rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    .gs-tag {
+      font-family: 'Montserrat', sans-serif; font-size: .6rem;
+      letter-spacing: .28em; text-transform: uppercase;
+      color: var(--accent-cyan); margin-bottom: .55rem;
+    }
+
+    .gs h2 {
+      font-family: 'Syne', sans-serif; font-size: 1.85rem;
+      font-weight: 800; color: var(--text-prim);
+      letter-spacing: -.02em; margin-bottom: .8rem;
+      padding-bottom: .7rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .gs h3 {
+      font-family: 'Montserrat', sans-serif; font-size: .95rem;
+      font-weight: 700; color: var(--accent-violet);
+      margin: 1.8rem 0 .65rem; letter-spacing: .02em;
+    }
+
+    .gs p {
+      font-size: .93rem; line-height: 1.85; color: var(--text-sec);
+      margin-bottom: .9rem;
+    }
+    .gs p strong { color: var(--text-prim); font-weight: 600; }
+
+    .gs ul, .gs ol { margin: .5rem 0 1rem 1.3rem; }
+    .gs li { font-size: .9rem; line-height: 1.75; color: var(--text-sec); margin-bottom: .3rem; }
+    .gs li strong { color: var(--text-prim); }
+
+    /* INLINE CODE */
+    .ic {
+      font-family: 'Fira Code', monospace; font-size: .82em;
+      background: rgba(0,201,177,.1); color: var(--accent-cyan);
+      padding: .1rem .38rem; border-radius: 4px;
+      border: 1px solid rgba(0,201,177,.15);
+    }
+
+    /* ─── CALLOUTS ─────────────────────────── */
+    .nota, .tip, .warn {
+      border-radius: 0 10px 10px 0;
+      padding: .85rem 1.1rem; margin: 1.2rem 0;
+      font-size: .87rem; line-height: 1.65;
+    }
+    .nota { border-left: 3px solid var(--accent-violet); background: rgba(139,111,255,.07); color: var(--text-sec); }
+    .nota strong { color: var(--accent-violet); }
+    .tip  { border-left: 3px solid var(--accent-green);  background: rgba(62,214,138,.07);  color: var(--text-sec); }
+    .tip  strong { color: var(--accent-green); }
+    .warn { border-left: 3px solid var(--accent-amber);  background: rgba(240,165,0,.07);   color: var(--text-sec); }
+    .warn strong { color: var(--accent-amber); }
+
+    /* ─── BLOQUE CÓDIGO ────────────────────── */
+    .cw { margin: 1.1rem 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+    .cw-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .48rem .85rem; background: #0a0c12;
+      border-bottom: 1px solid var(--border);
+    }
+    .cw-dots { display: flex; gap: 5px; }
+    .cw-dots span { width: 8px; height: 8px; border-radius: 50%; }
+    .cw-dots span:nth-child(1){background:#ff5f57} .cw-dots span:nth-child(2){background:#ffbd2e} .cw-dots span:nth-child(3){background:#28c840}
+    .cw-lang { font-family:'Montserrat',monospace; font-size:.58rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted); }
+    .cw pre { background:#0d1117; margin:0; padding:1rem 1.1rem; overflow-x:auto; }
+    .cw code { font-family:'Fira Code',monospace; font-size:.8rem; line-height:1.78; color:#e2e8f0; white-space:pre; }
+
+    /* colores sintaxis CSS */
+    .sel  { color: #7ee787; }
+    .pr   { color: #79c0ff; }
+    .val  { color: #ffa657; }
+    .un   { color: #a5d6ff; } /* unidades */
+    .fn2  { color: #d2a8ff; } /* funciones css */
+    .cm   { color: #484f58; font-style:italic; }
+    .at2  { color: #ff7b72; } /* at-rules */
+    .kw   { color: #ff7b72; }
+    .nm   { color: #79c0ff; }
+    .vr   { color: #ffa657; } /* variables */
+    .st   { color: #a5d6ff; }
+
+    /* ─── PREVIEW EN VIVO ──────────────────── */
+    .preview-wrap {
+      border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; margin: .6rem 0 1.4rem;
+    }
+    .preview-label {
+      padding: .38rem .85rem; background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      font-family: 'Montserrat', sans-serif; font-size: .6rem;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--accent-cyan);
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .preview-label::before { content: '▶'; font-size: .55rem; }
+    .preview-body {
+      padding: 1.2rem 1.4rem;
+      background: #fff; /* fondo blanco para ver el CSS real */
+    }
+    .preview-body.dark { background: #1a1a2e; }
+
+    /* ─── TABLA DE PROPIEDADES ─────────────── */
+    .ptable {
+      width: 100%; border-collapse: collapse;
+      margin: 1rem 0; font-size: .84rem;
+    }
+    .ptable th {
+      background: rgba(0,201,177,.12);
+      color: var(--accent-cyan);
+      font-family: 'Montserrat', sans-serif; font-size: .64rem;
+      letter-spacing: .14em; text-transform: uppercase;
+      padding: .6rem .85rem; text-align: left;
+    }
+    .ptable th:first-child { border-radius: 6px 0 0 0; }
+    .ptable th:last-child  { border-radius: 0 6px 0 0; }
+    .ptable td {
+      padding: .5rem .85rem; border-bottom: 1px solid var(--border);
+      color: var(--text-sec); vertical-align: top;
+    }
+    .ptable tr:hover td { background: rgba(255,255,255,.02); }
+    .ptable td code { font-family:'Fira Code',monospace; font-size:.78rem; color:var(--accent-cyan); }
+
+    /* ─── GRID CONCEPTOS ───────────────────── */
+    .cg {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: .9rem; margin: 1rem 0;
+    }
+    .cc {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.1rem 1rem;
+      border-top: 3px solid var(--accent-violet);
+      transition: border-color .2s;
+    }
+    .cc:hover { border-top-color: var(--accent-cyan); }
+    .cc .ic2 { font-size: 1.4rem; margin-bottom: .5rem; }
+    .cc h4 { font-family:'Montserrat',sans-serif; font-size:.8rem; font-weight:700; color:var(--text-prim); margin-bottom:.25rem; }
+    .cc p  { font-size:.76rem; color:var(--text-muted); line-height:1.5; }
+
+    /* badge nivel */
+    .nivel { display:inline-block; padding:.15rem .55rem; border-radius:50px; font-family:'Montserrat',sans-serif; font-size:.58rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-left:.5rem; vertical-align:middle; }
+    .n1 { background:rgba(62,214,138,.12); color:var(--accent-green); }
+    .n2 { background:rgba(240,165,0,.12);  color:var(--accent-amber); }
+    .n3 { background:rgba(240,96,122,.12); color:var(--accent-rose); }
+
+    /* barra dificultad */
+    .dif { display:flex; align-items:center; gap:.6rem; margin:.25rem 0 .9rem; }
+    .dif-lbl { font-family:'Montserrat',sans-serif; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted); min-width:70px; }
+    .dif-bar { flex:1; height:4px; background:rgba(255,255,255,.06); border-radius:3px; overflow:hidden; }
+    .dif-fill { height:100%; border-radius:3px; }
+    .d1{width:20%;background:var(--accent-green)} .d2{width:40%;background:#a8c62e} .d3{width:60%;background:var(--accent-amber)} .d4{width:80%;background:#f97316} .d5{width:100%;background:var(--accent-rose)}
+
+    /* ─── DEMOS EN LÍNEA ───────────────────── */
+    /* cajas de colores para demostrar box model, flexbox, etc */
+    .demo-box { display:inline-block; background:#1a4fa0; color:#fff; font-family:'Fira Code',monospace; font-size:.78rem; padding:.5rem 1rem; border-radius:6px; }
+    .demo-flex { display:flex; gap:.5rem; }
+    .demo-flex .df { background:#1d9e75; color:#fff; font-family:'Fira Code',monospace; font-size:.72rem; padding:.4rem .7rem; border-radius:5px; }
+    .demo-grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; }
+    .demo-grid3 .dg { background:#8b4a8b; color:#fff; font-family:'Fira Code',monospace; font-size:.7rem; padding:.5rem; border-radius:5px; text-align:center; }
+
+    /* ─── SELECTOR SPECIFICITY ─────────────── */
+    .spec-row { display:flex; align-items:center; gap:.8rem; margin:.4rem 0; }
+    .spec-bar-wrap { flex:1; height:12px; background:rgba(255,255,255,.05); border-radius:6px; overflow:hidden; }
+    .spec-bar { height:100%; border-radius:6px; }
+    .spec-lbl { font-family:'Fira Code',monospace; font-size:.78rem; color:var(--text-sec); min-width:160px; }
+    .spec-val { font-family:'Montserrat',monospace; font-size:.7rem; color:var(--text-muted); min-width:40px; text-align:right; }
+
+    /* ─── FOOTER ───────────────────────────── */
+    footer {
+      background: var(--bg-sidebar);
+      border-top: 1px solid var(--border);
+      color: var(--text-muted); text-align:center;
+      padding: 1.8rem 1.5rem;
+      font-size:.8rem; line-height:1.9;
+      font-family:'Montserrat',sans-serif; letter-spacing:.04em;
+    }
+    footer strong { color: var(--accent-cyan); }
+    footer .sep { margin: 0 .5rem; color: var(--text-muted); }
+
+    /* ─── RESPONSIVE ───────────────────────── */
+    @media(max-width:860px){
+      .sidebar{display:none}
+      .main-content{padding:2rem 1.3rem 4rem}
+    }
+    @media(max-width:480px){ .cg{grid-template-columns:1fr 1fr} }
+  </style>
+</head>
+<body>
+
+<a class="btn-back" href="INDEX.html">
+  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  Volver al Portafolio
+</a>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      Portafolio <span>/</span> Cultura Digital 2 <span>/</span> Tarea 04
+    </div>
+    <div class="hero-badge">Guía completa · Desde cero</div>
+    <h1>Aprende <span class="grad">CSS3</span><br/>desde cero</h1>
+    <p class="hero-sub">Domina las Hojas de Estilo en Cascada: selectores, el modelo de caja, tipografía, colores, Flexbox, Grid, animaciones, variables y diseño responsivo.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-n">250+</span><span class="stat-l">Propiedades</span></div>
+      <div class="stat"><span class="stat-n">14</span><span class="stat-l">Capítulos</span></div>
+      <div class="stat"><span class="stat-n">80+</span><span class="stat-l">Ejemplos</span></div>
+      <div class="stat"><span class="stat-n">0</span><span class="stat-l">Requisitos</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ LAYOUT ═══ -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-header">
+      <p class="sb-title">Índice de contenido</p>
+      <p class="sb-sub">Guía CSS3 · Tarea 04</p>
+    </div>
+    <div class="sb-group">
+      <p class="sb-group-label">Fundamentos</p>
+      <a class="sb-link active" href="#intro"><span class="sb-dot"></span>¿Qué es CSS?</a>
+      <a class="sb-link" href="#sintaxis"><span class="sb-dot"></span>Sintaxis y reglas</a>
+      <a class="sb-link" href="#selectores"><span class="sb-dot"></span>Selectores</a>
+      <a class="sb-link" href="#especificidad"><span class="sb-dot"></span>Especificidad y cascada</a>
+    </div>
+    <div class="sb-group">
+      <p class="sb-group-label">Propiedades esenciales</p>
+      <a class="sb-link" href="#boxmodel"><span class="sb-dot"></span>Modelo de caja</a>
+      <a class="sb-link" href="#tipografia"><span class="sb-dot"></span>Tipografía</a>
+      <a class="sb-link" href="#colores"><span class="sb-dot"></span>Colores y fondos</a>
+      <a class="sb-link" href="#display"><span class="sb-dot"></span>Display y posición</a>
+    </div>
+    <div class="sb-group">
+      <p class="sb-group-label">Layout moderno</p>
+      <a class="sb-link" href="#flexbox"><span class="sb-dot"></span>Flexbox</a>
+      <a class="sb-link" href="#grid"><span class="sb-dot"></span>CSS Grid</a>
+      <a class="sb-link" href="#responsivo"><span class="sb-dot"></span>Diseño responsivo</a>
+    </div>
+    <div class="sb-group">
+      <p class="sb-group-label">CSS3 Avanzado</p>
+      <a class="sb-link" href="#variables"><span class="sb-dot"></span>Variables CSS</a>
+      <a class="sb-link" href="#transiciones"><span class="sb-dot"></span>Transiciones</a>
+      <a class="sb-link" href="#animaciones"><span class="sb-dot"></span>Animaciones</a>
+      <a class="sb-link" href="#buenas-practicas"><span class="sb-dot"></span>Buenas prácticas</a>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO -->
+  <main class="main-content">
+
+    <!-- ══════════════════════════════════════
+         01. ¿QUÉ ES CSS?
+    ══════════════════════════════════════ -->
+    <section class="gs" id="intro">
+      <p class="gs-tag">Capítulo 01 · Fundamentos</p>
+      <h2>¿Qué es CSS?</h2>
+
+      <p><strong>CSS</strong> (Cascading Style Sheets — Hojas de Estilo en Cascada) es el lenguaje que controla la <strong>presentación visual</strong> de los documentos HTML. Mientras HTML define el <em>qué</em>, CSS define el <em>cómo se ve</em>: colores, tamaños, posiciones, tipografías, animaciones y mucho más.</p>
+
+      <div class="cg">
+        <div class="cc"><div class="ic2">🎨</div><h4>Estilos</h4><p>Colores, fuentes, bordes, sombras y efectos visuales sobre cualquier elemento HTML.</p></div>
+        <div class="cc"><div class="ic2">📐</div><h4>Layout</h4><p>Controla la posición y distribución de elementos con Flexbox y Grid.</p></div>
+        <div class="cc"><div class="ic2">📱</div><h4>Responsivo</h4><p>Adapta el diseño a pantallas de cualquier tamaño con media queries.</p></div>
+        <div class="cc"><div class="ic2">✨</div><h4>Animaciones</h4><p>Crea transiciones y animaciones fluidas sin necesidad de JavaScript.</p></div>
+      </div>
+
+      <h3>Las tres formas de aplicar CSS</h3>
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">Las 3 formas de CSS</span></div>
+        <pre><code><span class="cm">/* ─── 1. CSS EXTERNO (recomendado) ─── */</span>
+<span class="cm">/* Se vincula en el &lt;head&gt; del HTML */</span>
+<span class="cm">/* &lt;link rel="stylesheet" href="estilos.css"&gt; */</span>
+
+<span class="sel">h1</span> { <span class="pr">color</span>: <span class="val">navy</span>; }   <span class="cm">/* en estilos.css */</span>
+
+
+<span class="cm">/* ─── 2. CSS INTERNO (en el &lt;head&gt;) ─── */</span>
+<span class="cm">/* &lt;style&gt; */</span>
+<span class="sel">h1</span> { <span class="pr">color</span>: <span class="val">navy</span>; }
+<span class="cm">/* &lt;/style&gt; */</span>
+
+
+<span class="cm">/* ─── 3. CSS EN LÍNEA (evitar) ─── */</span>
+<span class="cm">/* &lt;h1 style="color: navy;"&gt;Título&lt;/h1&gt; */</span>
+<span class="cm">/* Solo para overrides puntuales muy específicos */</span></code></pre>
+      </div>
+
+      <div class="tip"><strong>✅ Buena práctica:</strong> Usa siempre un archivo CSS externo vinculado con <span class="ic">&lt;link&gt;</span>. Mantiene el HTML limpio y el CSS reutilizable en varias páginas. El CSS en línea tiene la mayor especificidad y dificulta el mantenimiento.</div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         02. SINTAXIS
+    ══════════════════════════════════════ -->
+    <section class="gs" id="sintaxis">
+      <p class="gs-tag">Capítulo 02 · Fundamentos</p>
+      <h2>Sintaxis y reglas <span class="nivel n1">Básico</span></h2>
+
+      <p>Una regla CSS tiene dos partes: el <strong>selector</strong> (a qué elemento afecta) y el <strong>bloque de declaraciones</strong> (qué estilos aplica).</p>
+
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">Anatomía de una regla CSS</span></div>
+        <pre><code><span class="cm">/*     selector          propiedad   valor      */</span>
+       <span class="sel">h1</span>           {  <span class="pr">color</span>    :  <span class="val">navy</span>  ;  }
+<span class="cm">/*     ↑                  ↑           ↑        */</span>
+<span class="cm">/* A qué elemento     Qué cambiar  Cómo cambiar */</span>
+
+<span class="cm">/* Múltiples declaraciones en un bloque */</span>
+<span class="sel">p</span> {
+  <span class="pr">font-size</span>  : <span class="val">16px</span>;
+  <span class="pr">color</span>      : <span class="val">#333</span>;
+  <span class="pr">line-height</span>: <span class="nm">1.6</span>;
+  <span class="pr">margin</span>     : <span class="val">0 0 1rem 0</span>;
+}
+
+<span class="cm">/* Comentarios */</span>
+<span class="cm">/* Esto es un comentario — no se aplica al diseño */</span>
+
+<span class="cm">/* At-rules: instrucciones especiales */</span>
+<span class="at2">@import</span> <span class="st">"otro-archivo.css"</span>;
+<span class="at2">@charset</span> <span class="st">"UTF-8"</span>;
+<span class="at2">@media</span> (<span class="pr">max-width</span>: <span class="val">768px</span>) { ... }
+<span class="at2">@keyframes</span> <span class="fn2">fadeIn</span> { ... }
+<span class="at2">@font-face</span> { ... }</code></pre>
+      </div>
+
+      <h3>Unidades de medida en CSS</h3>
+      <table class="ptable">
+        <tr><th>Unidad</th><th>Tipo</th><th>Descripción</th><th>Ejemplo</th></tr>
+        <tr><td><code>px</code></td><td>Absoluta</td><td>Píxeles de pantalla. Tamaño fijo.</td><td><code>16px</code></td></tr>
+        <tr><td><code>em</code></td><td>Relativa</td><td>Relativa al font-size del elemento padre.</td><td><code>1.5em</code></td></tr>
+        <tr><td><code>rem</code></td><td>Relativa</td><td>Relativa al font-size del elemento raíz (&lt;html&gt;). Más predecible.</td><td><code>1rem</code></td></tr>
+        <tr><td><code>%</code></td><td>Relativa</td><td>Porcentaje del elemento contenedor.</td><td><code>50%</code></td></tr>
+        <tr><td><code>vw</code></td><td>Viewport</td><td>1% del ancho de la ventana del navegador.</td><td><code>100vw</code></td></tr>
+        <tr><td><code>vh</code></td><td>Viewport</td><td>1% de la altura de la ventana del navegador.</td><td><code>100vh</code></td></tr>
+        <tr><td><code>vmin</code></td><td>Viewport</td><td>1% del lado más pequeño del viewport.</td><td><code>5vmin</code></td></tr>
+        <tr><td><code>fr</code></td><td>Grid</td><td>Fracción del espacio disponible (solo en CSS Grid).</td><td><code>1fr</code></td></tr>
+        <tr><td><code>ch</code></td><td>Tipografía</td><td>Ancho del carácter "0" en la fuente actual.</td><td><code>60ch</code></td></tr>
+        <tr><td><code>clamp()</code></td><td>Función</td><td>Valor entre mínimo y máximo que escala con el viewport.</td><td><code>clamp(1rem,2vw,2rem)</code></td></tr>
+      </table>
+
+      <div class="nota"><strong>💡 Recomendación:</strong> Usa <span class="ic">rem</span> para tamaños de fuente (predecible), <span class="ic">px</span> para bordes y sombras (no deben escalar), <span class="ic">%</span> y <span class="ic">fr</span> para anchos de layout, y <span class="ic">em</span> para padding/margin relacionado con el texto del componente.</div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         03. SELECTORES
+    ══════════════════════════════════════ -->
+    <section class="gs" id="selectores">
+      <p class="gs-tag">Capítulo 03 · Fundamentos</p>
+      <h2>Selectores CSS <span class="nivel n1">Básico</span></h2>
+      <div class="dif"><span class="dif-lbl">Dificultad</span><div class="dif-bar"><div class="dif-fill d2"></div></div></div>
+
+      <p>Los selectores son patrones que indican <strong>a qué elementos HTML</strong> se aplican las reglas. Dominarlos es la habilidad más importante en CSS.</p>
+
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">Todos los tipos de selectores</span></div>
+        <pre><code><span class="cm">/* ─── BÁSICOS ─── */</span>
+<span class="sel">*</span>          { <span class="pr">box-sizing</span>: <span class="val">border-box</span>; }  <span class="cm">/* universal */</span>
+<span class="sel">h1</span>         { <span class="pr">color</span>: <span class="val">navy</span>; }             <span class="cm">/* etiqueta */</span>
+<span class="sel">.card</span>      { <span class="pr">padding</span>: <span class="val">1rem</span>; }           <span class="cm">/* clase */</span>
+<span class="sel">#hero</span>      { <span class="pr">height</span>: <span class="val">100vh</span>; }           <span class="cm">/* ID */</span>
+
+<span class="cm">/* ─── COMBINADORES ─── */</span>
+<span class="sel">div p</span>      { <span class="pr">color</span>: <span class="val">gray</span>; }    <span class="cm">/* descendiente (cualquier nivel) */</span>
+<span class="sel">div > p</span>    { <span class="pr">color</span>: <span class="val">gray</span>; }    <span class="cm">/* hijo directo */</span>
+<span class="sel">h2 + p</span>     { <span class="pr">color</span>: <span class="val">gray</span>; }    <span class="cm">/* hermano adyacente (inmediato) */</span>
+<span class="sel">h2 ~ p</span>     { <span class="pr">color</span>: <span class="val">gray</span>; }    <span class="cm">/* hermanos generales */</span>
+
+<span class="cm">/* ─── ATRIBUTO ─── */</span>
+<span class="sel">[type="text"]</span>   { <span class="pr">border</span>: <span class="val">1px solid</span> <span class="val">#ccc</span>; }  <span class="cm">/* atributo exacto */</span>
+<span class="sel">[href^="https"]</span> { <span class="pr">color</span>: <span class="val">green</span>; }             <span class="cm">/* empieza con */</span>
+<span class="sel">[src$=".pdf"]</span>   { <span class="pr">color</span>: <span class="val">red</span>; }               <span class="cm">/* termina con */</span>
+<span class="sel">[class*="btn"]</span>  { <span class="pr">cursor</span>: <span class="val">pointer</span>; }           <span class="cm">/* contiene */</span>
+
+<span class="cm">/* ─── PSEUDO-CLASES (estado del elemento) ─── */</span>
+<span class="sel">a:hover</span>          { <span class="pr">color</span>: <span class="val">blue</span>; }    <span class="cm">/* al pasar el cursor */</span>
+<span class="sel">a:visited</span>        { <span class="pr">color</span>: <span class="val">purple</span>; }  <span class="cm">/* enlace visitado */</span>
+<span class="sel">a:focus</span>          { <span class="pr">outline</span>: <span class="val">2px solid blue</span>; }
+<span class="sel">a:active</span>         { <span class="pr">color</span>: <span class="val">red</span>; }     <span class="cm">/* mientras se hace clic */</span>
+<span class="sel">input:disabled</span>   { <span class="pr">opacity</span>: <span class="val">.5</span>; }
+<span class="sel">input:checked</span>    { <span class="pr">accent-color</span>: <span class="val">navy</span>; }
+<span class="sel">input:required</span>   { <span class="pr">border-color</span>: <span class="val">red</span>; }
+<span class="sel">input:valid</span>      { <span class="pr">border-color</span>: <span class="val">green</span>; }
+<span class="sel">p:first-child</span>    { <span class="pr">font-weight</span>: <span class="val">bold</span>; }  <span class="cm">/* primer hijo */</span>
+<span class="sel">li:last-child</span>    { <span class="pr">border</span>: <span class="val">none</span>; }
+<span class="sel">li:nth-child(2n)</span> { <span class="pr">background</span>: <span class="val">#f5f5f5</span>; }  <span class="cm">/* filas pares */</span>
+<span class="sel">li:nth-child(odd)</span>{ <span class="pr">background</span>: <span class="val">#fff</span>; }       <span class="cm">/* filas impares */</span>
+<span class="sel">p:not(.especial)</span> { <span class="pr">color</span>: <span class="val">gray</span>; }  <span class="cm">/* negación */</span>
+<span class="sel">:is(h1, h2, h3)</span>  { <span class="pr">font-family</span>: <span class="val">serif</span>; }  <span class="cm">/* múltiples selectores */</span>
+<span class="sel">:where(.card, .box)</span> { <span class="pr">padding</span>: <span class="val">1rem</span>; }     <span class="cm">/* cero especificidad */</span>
+<span class="sel">p:has(> img)</span>     { <span class="pr">border</span>: <span class="val">1px solid</span> <span class="val">#ccc</span>; }  <span class="cm">/* padre que contiene */</span>
+
+<span class="cm">/* ─── PSEUDO-ELEMENTOS (parte del elemento) ─── */</span>
+<span class="sel">p::first-line</span>    { <span class="pr">font-weight</span>: <span class="val">bold</span>; }
+<span class="sel">p::first-letter</span>  { <span class="pr">font-size</span>: <span class="val">3em</span>; <span class="pr">float</span>: <span class="val">left</span>; }
+<span class="sel">.btn::before</span>     { <span class="pr">content</span>: <span class="st">"→ "</span>; }   <span class="cm">/* inserta contenido antes */</span>
+<span class="sel">.btn::after</span>      { <span class="pr">content</span>: <span class="st">""</span>; }     <span class="cm">/* inserta contenido después */</span>
+<span class="sel">::selection</span>      { <span class="pr">background</span>: <span class="val">yellow</span>; }  <span class="cm">/* texto seleccionado */</span>
+<span class="sel">::placeholder</span>    { <span class="pr">color</span>: <span class="val">#aaa</span>; }
+<span class="sel">::marker</span>         { <span class="pr">color</span>: <span class="val">navy</span>; }    <span class="cm">/* viñeta de lista */</span></code></pre>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         04. ESPECIFICIDAD
+    ══════════════════════════════════════ -->
+    <section class="gs" id="especificidad">
+      <p class="gs-tag">Capítulo 04 · Fundamentos</p>
+      <h2>Especificidad y cascada <span class="nivel n2">Intermedio</span></h2>
+
+      <p>Cuando dos reglas CSS apuntan al mismo elemento, el navegador necesita decidir cuál gana. Lo hace mediante <strong>especificidad</strong> — cada selector tiene un "peso" calculado como tres números: <strong>(IDs, Clases, Etiquetas)</strong>.</p>
+
+      <div class="spec-row"><span class="spec-lbl">* (universal)</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:2%;background:var(--text-muted)"></div></div><span class="spec-val">(0,0,0)</span></div>
+      <div class="spec-row"><span class="spec-lbl">p, h1 (etiqueta)</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:8%;background:#3ed68a"></div></div><span class="spec-val">(0,0,1)</span></div>
+      <div class="spec-row"><span class="spec-lbl">.clase, :hover</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:30%;background:var(--accent-cyan)"></div></div><span class="spec-val">(0,1,0)</span></div>
+      <div class="spec-row"><span class="spec-lbl">div.card p</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:38%;background:var(--accent-violet)"></div></div><span class="spec-val">(0,1,2)</span></div>
+      <div class="spec-row"><span class="spec-lbl">#id</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:65%;background:var(--accent-amber)"></div></div><span class="spec-val">(1,0,0)</span></div>
+      <div class="spec-row"><span class="spec-lbl">style="…" (inline)</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:85%;background:var(--accent-rose)"></div></div><span class="spec-val">(1,0,0,0)</span></div>
+      <div class="spec-row"><span class="spec-lbl">!important 🚨</span><div class="spec-bar-wrap"><div class="spec-bar" style="width:100%;background:#ff3333"></div></div><span class="spec-val">Máximo</span></div>
+
+      <div class="cw" style="margin-top:1.2rem">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">Cascada y herencia</span></div>
+        <pre><code><span class="cm">/* CASCADA: misma especificidad → gana la última */</span>
+<span class="sel">p</span> { <span class="pr">color</span>: <span class="val">red</span>; }
+<span class="sel">p</span> { <span class="pr">color</span>: <span class="val">blue</span>; }  <span class="cm">/* ← esta gana */</span>
+
+<span class="cm">/* HERENCIA: los hijos heredan ciertas propiedades */</span>
+<span class="sel">body</span> { <span class="pr">font-family</span>: <span class="val">sans-serif</span>; <span class="pr">color</span>: <span class="val">#333</span>; }
+<span class="cm">/* Todos los elementos dentro heredan font-family y color */</span>
+
+<span class="cm">/* Propiedades NO heredadas por defecto: */</span>
+<span class="cm">/* border, padding, margin, background, width, height */</span>
+
+<span class="cm">/* Forzar herencia o valor inicial */</span>
+<span class="sel">.hijo</span> { <span class="pr">border</span>: <span class="val">inherit</span>; }   <span class="cm">/* fuerza herencia */</span>
+<span class="sel">.hijo</span> { <span class="pr">color</span>: <span class="val">initial</span>; }   <span class="cm">/* valor por defecto del navegador */</span>
+<span class="sel">.hijo</span> { <span class="pr">color</span>: <span class="val">unset</span>; }     <span class="cm">/* hereda si heredable, initial si no */</span>
+
+<span class="cm">/* !important: última opción, dificulta mantenimiento */</span>
+<span class="sel">p</span> { <span class="pr">color</span>: <span class="val">red</span> <span class="kw">!important</span>; }  <span class="cm">/* 🚨 evitar en lo posible */</span></code></pre>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         05. BOX MODEL
+    ══════════════════════════════════════ -->
+    <section class="gs" id="boxmodel">
+      <p class="gs-tag">Capítulo 05 · Propiedades esenciales</p>
+      <h2>El Modelo de Caja (Box Model) <span class="nivel n1">Básico</span></h2>
+
+      <p>Todo elemento HTML es una <strong>caja rectangular</strong> compuesta por cuatro capas. Entender el box model es fundamental para controlar el espacio y el tamaño de cualquier elemento.</p>
+
+      <div class="preview-wrap">
+        <div class="preview-label">Visualización del Box Model</div>
+        <div class="preview-body">
+          <div style="display:inline-block;background:#c8e6c9;padding:16px;border-radius:4px;font-family:monospace;font-size:.78rem;color:#1b5e20">
+            margin (naranja exterior)
+            <div style="background:#fff9c4;padding:12px;border:3px solid #1976d2;margin-top:8px;border-radius:2px">
+              border (azul)
+              <div style="background:#bbdefb;padding:10px;margin-top:8px;border-radius:2px">
+                padding (celeste)
+                <div style="background:#fff;padding:8px;margin-top:8px;border:1px dashed #ccc;border-radius:2px;text-align:center;color:#333">
+                  content (blanco)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">Box Model completo</span></div>
+        <pre><code><span class="sel">.caja</span> {
+  <span class="cm">/* CONTENT: dimensiones del contenido */</span>
+  <span class="pr">width</span>     : <span class="val">300px</span>;
+  <span class="pr">height</span>    : <span class="val">200px</span>;
+  <span class="pr">min-width</span> : <span class="val">100px</span>;
+  <span class="pr">max-width</span> : <span class="val">600px</span>;
+  <span class="pr">min-height</span>: <span class="val">50px</span>;
+  <span class="pr">max-height</span>: <span class="val">400px</span>;
+
+  <span class="cm">/* PADDING: espacio interno (entre content y border) */</span>
+  <span class="pr">padding</span>       : <span class="val">1rem</span>;                    <span class="cm">/* todos lados */</span>
+  <span class="pr">padding</span>       : <span class="val">1rem 2rem</span>;              <span class="cm">/* arriba/abajo · izq/der */</span>
+  <span class="pr">padding</span>       : <span class="val">1rem 2rem 0.5rem 1.5rem</span>;<span class="cm">/* top · right · bottom · left */</span>
+  <span class="pr">padding-top</span>   : <span class="val">1rem</span>;
+  <span class="pr">padding-right</span> : <span class="val">2rem</span>;
+  <span class="pr">padding-bottom</span>: <span class="val">0.5rem</span>;
+  <span class="pr">padding-left</span>  : <span class="val">1.5rem</span>;
+
+  <span class="cm">/* BORDER: borde alrededor del padding */</span>
+  <span class="pr">border</span>       : <span class="val">2px solid</span> <span class="val">#333</span>;         <span class="cm">/* shorthand */</span>
+  <span class="pr">border-width</span> : <span class="val">2px</span>;
+  <span class="pr">border-style</span> : <span class="val">solid</span>;  <span class="cm">/* solid|dashed|dotted|double|none */</span>
+  <span class="pr">border-color</span> : <span class="val">#333</span>;
+  <span class="pr">border-radius</span>: <span class="val">8px</span>;           <span class="cm">/* esquinas redondeadas */</span>
+  <span class="pr">border-radius</span>: <span class="val">50%</span>;           <span class="cm">/* círculo perfecto */</span>
+  <span class="pr">border-top</span>   : <span class="val">3px solid blue</span>; <span class="cm">/* solo un lado */</span>
+
+  <span class="cm">/* MARGIN: espacio externo (entre border y otros elementos) */</span>
+  <span class="pr">margin</span>    : <span class="val">1rem</span>;                    <span class="cm">/* todos lados */</span>
+  <span class="pr">margin</span>    : <span class="val">0 auto</span>;                  <span class="cm">/* centrar horizontalmente */</span>
+  <span class="pr">margin-top</span>: <span class="val">1.5rem</span>;
+
+  <span class="cm">/* BOX-SIZING: cómo se calcula el tamaño */</span>
+  <span class="pr">box-sizing</span>: <span class="val">content-box</span>; <span class="cm">/* defecto: width = solo contenido */</span>
+  <span class="pr">box-sizing</span>: <span class="val">border-box</span>;  <span class="cm">/* recomendado: width incluye padding+border */</span>
+
+  <span class="cm">/* SOMBRAS */</span>
+  <span class="pr">box-shadow</span>: <span class="val">0 4px 20px rgba(0,0,0,.15)</span>;            <span class="cm">/* sombra exterior */</span>
+  <span class="pr">box-shadow</span>: <span class="val">inset 0 2px 6px rgba(0,0,0,.1)</span>;       <span class="cm">/* sombra interior */</span>
+  <span class="pr">box-shadow</span>: <span class="val">0 2px 8px rgba(0,0,0,.1),</span>
+              <span class="val">0 8px 32px rgba(0,0,0,.08)</span>;             <span class="cm">/* multicapa */</span>
+
+  <span class="cm">/* DESBORDAMIENTO */</span>
+  <span class="pr">overflow</span>  : <span class="val">visible</span>;  <span class="cm">/* defecto */</span>
+  <span class="pr">overflow</span>  : <span class="val">hidden</span>;   <span class="cm">/* corta el contenido */</span>
+  <span class="pr">overflow</span>  : <span class="val">scroll</span>;   <span class="cm">/* siempre scrollbar */</span>
+  <span class="pr">overflow</span>  : <span class="val">auto</span>;     <span class="cm">/* scrollbar cuando necesario */</span>
+  <span class="pr">overflow-x</span>: <span class="val">hidden</span>;
+  <span class="pr">overflow-y</span>: <span class="val">auto</span>;
+}</code></pre>
+      </div>
+
+      <div class="tip"><strong>✅ Regla global esencial:</strong> Aplica siempre <span class="ic">*, *::before, *::after { box-sizing: border-box; }</span> al inicio de tu CSS. Con <span class="ic">border-box</span>, el <span class="ic">width: 300px</span> siempre será 300px — el padding y el border se incluyen dentro, no se suman por fuera. Esto evita cálculos manuales constantes.</div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         06. TIPOGRAFÍA
+    ══════════════════════════════════════ -->
+    <section class="gs" id="tipografia">
+      <p class="gs-tag">Capítulo 06 · Propiedades esenciales</p>
+      <h2>Tipografía <span class="nivel n1">Básico</span></h2>
+
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">Propiedades de texto y fuente</span></div>
+        <pre><code><span class="sel">body</span> {
+  <span class="cm">/* Familia tipográfica */</span>
+  <span class="pr">font-family</span>  : <span class="st">'Raleway'</span>, <span class="val">sans-serif</span>;   <span class="cm">/* fuente + fallback */</span>
+  <span class="pr">font-family</span>  : <span class="st">'Georgia'</span>, <span class="val">serif</span>;
+  <span class="pr">font-family</span>  : <span class="st">'Fira Code'</span>, <span class="val">monospace</span>;
+
+  <span class="cm">/* Tamaño */</span>
+  <span class="pr">font-size</span>    : <span class="val">16px</span>;
+  <span class="pr">font-size</span>    : <span class="val">1rem</span>;
+  <span class="pr">font-size</span>    : <span class="fn2">clamp</span>(<span class="val">1rem</span>, <span class="val">2vw</span>, <span class="val">1.5rem</span>);  <span class="cm">/* responsivo */</span>
+
+  <span class="cm">/* Peso */</span>
+  <span class="pr">font-weight</span>  : <span class="val">normal</span>;   <span class="cm">/* = 400 */</span>
+  <span class="pr">font-weight</span>  : <span class="val">bold</span>;     <span class="cm">/* = 700 */</span>
+  <span class="pr">font-weight</span>  : <span class="nm">300</span>;      <span class="cm">/* light */</span>
+  <span class="pr">font-weight</span>  : <span class="nm">900</span>;      <span class="cm">/* black */</span>
+
+  <span class="cm">/* Estilo */</span>
+  <span class="pr">font-style</span>   : <span class="val">normal</span> | <span class="val">italic</span> | <span class="val">oblique</span>;
+
+  <span class="cm">/* Interlineado */</span>
+  <span class="pr">line-height</span>  : <span class="nm">1.6</span>;      <span class="cm">/* sin unidad: relativo al font-size */</span>
+  <span class="pr">line-height</span>  : <span class="val">1.6rem</span>;
+
+  <span class="cm">/* Espacio entre letras y palabras */</span>
+  <span class="pr">letter-spacing</span>: <span class="val">0.05em</span>;
+  <span class="pr">word-spacing</span>  : <span class="val">0.1em</span>;
+
+  <span class="cm">/* Alineación */</span>
+  <span class="pr">text-align</span>   : <span class="val">left</span> | <span class="val">center</span> | <span class="val">right</span> | <span class="val">justify</span>;
+
+  <span class="cm">/* Transformación */</span>
+  <span class="pr">text-transform</span>: <span class="val">uppercase</span> | <span class="val">lowercase</span> | <span class="val">capitalize</span> | <span class="val">none</span>;
+
+  <span class="cm">/* Decoración */</span>
+  <span class="pr">text-decoration</span>: <span class="val">underline</span> | <span class="val">line-through</span> | <span class="val">none</span>;
+  <span class="pr">text-decoration</span>: <span class="val">underline wavy red</span>;  <span class="cm">/* color y estilo */</span>
+
+  <span class="cm">/* Sombra de texto */</span>
+  <span class="pr">text-shadow</span>  : <span class="val">2px 2px 4px rgba(0,0,0,.3)</span>;
+  <span class="pr">text-shadow</span>  : <span class="val">0 0 10px cyan</span>;  <span class="cm">/* efecto glow */</span>
+
+  <span class="cm">/* Sangría */</span>
+  <span class="pr">text-indent</span>  : <span class="val">2em</span>;
+
+  <span class="cm">/* Corte de texto */</span>
+  <span class="pr">white-space</span>  : <span class="val">nowrap</span>;       <span class="cm">/* no romper línea */</span>
+  <span class="pr">overflow</span>     : <span class="val">hidden</span>;
+  <span class="pr">text-overflow</span>: <span class="val">ellipsis</span>;     <span class="cm">/* texto… cuando desborda */</span>
+
+  <span class="cm">/* Gradiente en texto (técnica avanzada) */</span>
+  <span class="pr">background</span>   : <span class="fn2">linear-gradient</span>(<span class="val">90deg, #00c9b1, #8b6fff</span>);
+  <span class="pr">-webkit-background-clip</span>: <span class="val">text</span>;
+  <span class="pr">-webkit-text-fill-color</span>: <span class="val">transparent</span>;
+}
+
+<span class="cm">/* @font-face: fuente personalizada local */</span>
+<span class="at2">@font-face</span> {
+  <span class="pr">font-family</span> : <span class="st">'MiFuente'</span>;
+  <span class="pr">src</span>         : <span class="fn2">url</span>(<span class="st">'fuente.woff2'</span>) <span class="fn2">format</span>(<span class="st">'woff2'</span>),
+                <span class="fn2">url</span>(<span class="st">'fuente.woff'</span>)  <span class="fn2">format</span>(<span class="st">'woff'</span>);
+  <span class="pr">font-weight</span> : <span class="nm">400</span>;
+  <span class="pr">font-display</span>: <span class="val">swap</span>;  <span class="cm">/* evita FOIT */</span>
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         07. COLORES Y FONDOS
+    ══════════════════════════════════════ -->
+    <section class="gs" id="colores">
+      <p class="gs-tag">Capítulo 07 · Propiedades esenciales</p>
+      <h2>Colores y fondos <span class="nivel n1">Básico</span></h2>
+
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">Formatos de color y fondos</span></div>
+        <pre><code><span class="sel">.elemento</span> {
+  <span class="cm">/* ─── FORMATOS DE COLOR ─── */</span>
+  <span class="pr">color</span>: <span class="val">red</span>;                       <span class="cm">/* nombre */</span>
+  <span class="pr">color</span>: <span class="val">#ff0000</span>;                   <span class="cm">/* hex 6 dígitos */</span>
+  <span class="pr">color</span>: <span class="val">#f00</span>;                      <span class="cm">/* hex 3 dígitos (abreviado) */</span>
+  <span class="pr">color</span>: <span class="val">#ff000088</span>;                 <span class="cm">/* hex 8 dígitos (con alpha) */</span>
+  <span class="pr">color</span>: <span class="fn2">rgb</span>(<span class="nm">255</span>, <span class="nm">0</span>, <span class="nm">0</span>);             <span class="cm">/* RGB */</span>
+  <span class="pr">color</span>: <span class="fn2">rgba</span>(<span class="nm">255</span>, <span class="nm">0</span>, <span class="nm">0</span>, <span class="nm">0.5</span>);      <span class="cm">/* RGBA con transparencia */</span>
+  <span class="pr">color</span>: <span class="fn2">rgb</span>(<span class="nm">255</span> <span class="nm">0</span> <span class="nm">0</span> / <span class="nm">50%</span>);        <span class="cm">/* sintaxis moderna */</span>
+  <span class="pr">color</span>: <span class="fn2">hsl</span>(<span class="nm">0</span>, <span class="nm">100%</span>, <span class="nm">50%</span>);         <span class="cm">/* HSL (matiz, saturación, luz) */</span>
+  <span class="pr">color</span>: <span class="fn2">hsla</span>(<span class="nm">0</span>, <span class="nm">100%</span>, <span class="nm">50%</span>, <span class="nm">0.5</span>);  <span class="cm">/* HSLA */</span>
+  <span class="pr">color</span>: <span class="val">currentColor</span>;              <span class="cm">/* hereda el color del padre */</span>
+  <span class="pr">color</span>: <span class="val">transparent</span>;               <span class="cm">/* totalmente transparente */</span>
+
+  <span class="cm">/* ─── OPACIDAD ─── */</span>
+  <span class="pr">opacity</span>: <span class="nm">0.5</span>;   <span class="cm">/* afecta el elemento COMPLETO (incluso hijos) */</span>
+  <span class="cm">/* Usa rgba() si solo quieres transparencia del fondo */</span>
+
+  <span class="cm">/* ─── FONDO SÓLIDO ─── */</span>
+  <span class="pr">background-color</span>: <span class="val">#f5f0e8</span>;
+
+  <span class="cm">/* ─── FONDO CON IMAGEN ─── */</span>
+  <span class="pr">background-image</span>   : <span class="fn2">url</span>(<span class="st">'imagen.jpg'</span>);
+  <span class="pr">background-size</span>    : <span class="val">cover</span>;      <span class="cm">/* cubre todo el área */</span>
+  <span class="pr">background-size</span>    : <span class="val">contain</span>;   <span class="cm">/* cabe todo dentro */</span>
+  <span class="pr">background-size</span>    : <span class="val">100% 50%</span>;
+  <span class="pr">background-position</span>: <span class="val">center</span>;
+  <span class="pr">background-position</span>: <span class="val">top right</span>;
+  <span class="pr">background-repeat</span>  : <span class="val">no-repeat</span>; <span class="cm">/* no-repeat|repeat|repeat-x|repeat-y */</span>
+  <span class="pr">background-attachment</span>: <span class="val">fixed</span>;   <span class="cm">/* efecto parallax */</span>
+
+  <span class="cm">/* ─── GRADIENTES ─── */</span>
+  <span class="pr">background</span>: <span class="fn2">linear-gradient</span>(<span class="val">180deg</span>, <span class="val">#0a1628</span>, <span class="val">#1a4fa0</span>);
+  <span class="pr">background</span>: <span class="fn2">linear-gradient</span>(<span class="val">to right</span>, <span class="val">red</span>, <span class="val">orange</span>, <span class="val">yellow</span>); <span class="cm">/* multicolor */</span>
+  <span class="pr">background</span>: <span class="fn2">radial-gradient</span>(<span class="val">circle</span>, <span class="val">#fff</span>, <span class="val">#000</span>);
+  <span class="pr">background</span>: <span class="fn2">conic-gradient</span>(<span class="val">red</span> <span class="nm">0deg</span>, <span class="val">blue</span> <span class="nm">120deg</span>, <span class="val">green</span> <span class="nm">240deg</span>);
+
+  <span class="cm">/* ─── FONDOS MÚLTIPLES ─── */</span>
+  <span class="pr">background</span>:
+    <span class="fn2">radial-gradient</span>(<span class="val">circle at 20% 50%, rgba(0,201,177,.2)</span>, <span class="val">transparent</span>),
+    <span class="fn2">linear-gradient</span>(<span class="val">135deg, #0a1628, #0d2b5e</span>);
+
+  <span class="cm">/* ─── CLIP / BLEND ─── */</span>
+  <span class="pr">background-clip</span>    : <span class="val">text</span>;          <span class="cm">/* recortar fondo al texto */</span>
+  <span class="pr">mix-blend-mode</span>     : <span class="val">multiply</span>;     <span class="cm">/* modos de fusión */</span>
+  <span class="pr">backdrop-filter</span>    : <span class="fn2">blur</span>(<span class="val">10px</span>);   <span class="cm">/* efecto glassmorphism */</span>
+  <span class="pr">filter</span>             : <span class="fn2">blur</span>(<span class="val">4px</span>) <span class="fn2">brightness</span>(<span class="val">0.8</span>);
+}</code></pre>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-label">Demostración de gradientes</div>
+        <div class="preview-body" style="display:flex;gap:.8rem;flex-wrap:wrap;padding:1rem">
+          <div style="width:80px;height:55px;border-radius:8px;background:linear-gradient(135deg,#1a4fa0,#5ba3f5)"></div>
+          <div style="width:80px;height:55px;border-radius:8px;background:linear-gradient(90deg,#f97316,#f0a500,#fbbf24)"></div>
+          <div style="width:80px;height:55px;border-radius:8px;background:radial-gradient(circle,#8b6fff,#0a1628)"></div>
+          <div style="width:80px;height:55px;border-radius:8px;background:conic-gradient(#00c9b1,#8b6fff,#f0607a,#00c9b1)"></div>
+          <div style="width:80px;height:55px;border-radius:8px;background:linear-gradient(135deg,rgba(0,201,177,.3),rgba(139,111,255,.3)),#0d0f14;border:1px solid rgba(0,201,177,.3)"></div>
+          <div style="width:80px;height:55px;border-radius:8px;background:linear-gradient(to bottom right,#ff5f57,#ffbd2e,#28c840)"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         08. DISPLAY Y POSICIÓN
+    ══════════════════════════════════════ -->
+    <section class="gs" id="display">
+      <p class="gs-tag">Capítulo 08 · Propiedades esenciales</p>
+      <h2>Display y posición <span class="nivel n2">Intermedio</span></h2>
+
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">Display, position, z-index</span></div>
+        <pre><code><span class="sel">.elemento</span> {
+  <span class="cm">/* ─── DISPLAY ─── */</span>
+  <span class="pr">display</span>: <span class="val">block</span>;        <span class="cm">/* ocupa toda la línea (div, p, h1…) */</span>
+  <span class="pr">display</span>: <span class="val">inline</span>;       <span class="cm">/* fluye con el texto (span, a, strong…) */</span>
+  <span class="pr">display</span>: <span class="val">inline-block</span>; <span class="cm">/* inline pero acepta width/height */</span>
+  <span class="pr">display</span>: <span class="val">none</span>;          <span class="cm">/* oculta y elimina del flujo */</span>
+  <span class="pr">display</span>: <span class="val">flex</span>;          <span class="cm">/* contenedor flexbox */</span>
+  <span class="pr">display</span>: <span class="val">grid</span>;          <span class="cm">/* contenedor grid */</span>
+  <span class="pr">display</span>: <span class="val">inline-flex</span>;  <span class="cm">/* flex pero inline */</span>
+  <span class="pr">display</span>: <span class="val">contents</span>;     <span class="cm">/* desaparece el contenedor, mantiene hijos */</span>
+
+  <span class="cm">/* visibility: oculta pero mantiene espacio */</span>
+  <span class="pr">visibility</span>: <span class="val">hidden</span>;
+
+  <span class="cm">/* ─── POSITION ─── */</span>
+  <span class="pr">position</span>: <span class="val">static</span>;    <span class="cm">/* defecto: flujo normal */</span>
+  <span class="pr">position</span>: <span class="val">relative</span>;  <span class="cm">/* relativo a su posición normal */</span>
+  <span class="pr">position</span>: <span class="val">absolute</span>;  <span class="cm">/* relativo al ancestro positioned más cercano */</span>
+  <span class="pr">position</span>: <span class="val">fixed</span>;     <span class="cm">/* relativo al viewport (no scrollea) */</span>
+  <span class="pr">position</span>: <span class="val">sticky</span>;    <span class="cm">/* relative hasta cierto scroll, luego fixed */</span>
+
+  <span class="cm">/* Coordenadas (con position != static) */</span>
+  <span class="pr">top</span>   : <span class="val">0</span>;
+  <span class="pr">right</span> : <span class="val">0</span>;
+  <span class="pr">bottom</span>: <span class="val">0</span>;
+  <span class="pr">left</span>  : <span class="val">0</span>;
+  <span class="pr">inset</span> : <span class="val">0</span>;           <span class="cm">/* shorthand: top right bottom left = 0 */</span>
+
+  <span class="cm">/* Capa de apilamiento */</span>
+  <span class="pr">z-index</span>: <span class="nm">10</span>;         <span class="cm">/* mayor = encima (solo funciona con position != static) */</span>
+  <span class="pr">z-index</span>: <span class="nm">-1</span>;         <span class="cm">/* detrás del flujo normal */</span>
+  <span class="pr">z-index</span>: <span class="val">auto</span>;
+
+  <span class="cm">/* ─── TRANSFORMACIONES (no afectan el flujo) ─── */</span>
+  <span class="pr">transform</span>: <span class="fn2">translateX</span>(<span class="val">20px</span>);
+  <span class="pr">transform</span>: <span class="fn2">translateY</span>(<span class="val">-10px</span>);
+  <span class="pr">transform</span>: <span class="fn2">translate</span>(<span class="val">-50%, -50%</span>);   <span class="cm">/* centrar absoluto clásico */</span>
+  <span class="pr">transform</span>: <span class="fn2">scale</span>(<span class="nm">1.1</span>);
+  <span class="pr">transform</span>: <span class="fn2">rotate</span>(<span class="val">45deg</span>);
+  <span class="pr">transform</span>: <span class="fn2">skew</span>(<span class="val">10deg</span>, <span class="val">5deg</span>);
+  <span class="pr">transform</span>: <span class="fn2">rotate</span>(<span class="val">45deg</span>) <span class="fn2">scale</span>(<span class="nm">1.2</span>); <span class="cm">/* múltiples */</span>
+  <span class="pr">transform-origin</span>: <span class="val">center</span>;           <span class="cm">/* punto de referencia */</span>
+
+  <span class="cm">/* ─── CURSOR ─── */</span>
+  <span class="pr">cursor</span>: <span class="val">pointer</span> | <span class="val">default</span> | <span class="val">not-allowed</span> | <span class="val">grab</span> | <span class="val">crosshair</span>;
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         09. FLEXBOX
+    ══════════════════════════════════════ -->
+    <section class="gs" id="flexbox">
+      <p class="gs-tag">Capítulo 09 · Layout moderno</p>
+      <h2>Flexbox <span class="nivel n2">Intermedio</span></h2>
+      <div class="dif"><span class="dif-lbl">Dificultad</span><div class="dif-bar"><div class="dif-fill d3"></div></div></div>
+
+      <p>Flexbox es el sistema de layout unidimensional de CSS. Perfecto para alinear y distribuir elementos en <strong>una dirección</strong> (fila o columna). Es la base de la mayoría de componentes modernos.</p>
+
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">Flexbox · Contenedor y elementos</span></div>
+        <pre><code><span class="cm">/* ─── PROPIEDADES DEL CONTENEDOR FLEX ─── */</span>
+<span class="sel">.contenedor</span> {
+  <span class="pr">display</span>        : <span class="val">flex</span>;
+
+  <span class="cm">/* Dirección del eje principal */</span>
+  <span class="pr">flex-direction</span> : <span class="val">row</span>;            <span class="cm">/* → horizontal (defecto) */</span>
+  <span class="pr">flex-direction</span> : <span class="val">row-reverse</span>;   <span class="cm">/* ← horizontal inverso */</span>
+  <span class="pr">flex-direction</span> : <span class="val">column</span>;        <span class="cm">/* ↓ vertical */</span>
+  <span class="pr">flex-direction</span> : <span class="val">column-reverse</span>;<span class="cm">/* ↑ vertical inverso */</span>
+
+  <span class="cm">/* Alineación en el eje principal (horizontal si row) */</span>
+  <span class="pr">justify-content</span>: <span class="val">flex-start</span>;   <span class="cm">/* al inicio */</span>
+  <span class="pr">justify-content</span>: <span class="val">flex-end</span>;     <span class="cm">/* al final */</span>
+  <span class="pr">justify-content</span>: <span class="val">center</span>;       <span class="cm">/* centrado */</span>
+  <span class="pr">justify-content</span>: <span class="val">space-between</span>;<span class="cm">/* espacio entre (sin extremos) */</span>
+  <span class="pr">justify-content</span>: <span class="val">space-around</span>; <span class="cm">/* espacio alrededor */</span>
+  <span class="pr">justify-content</span>: <span class="val">space-evenly</span>; <span class="cm">/* espacio igual entre todos */</span>
+
+  <span class="cm">/* Alineación en eje cruzado (vertical si row) */</span>
+  <span class="pr">align-items</span>    : <span class="val">stretch</span>;       <span class="cm">/* estira (defecto) */</span>
+  <span class="pr">align-items</span>    : <span class="val">flex-start</span>;   <span class="cm">/* arriba */</span>
+  <span class="pr">align-items</span>    : <span class="val">flex-end</span>;     <span class="cm">/* abajo */</span>
+  <span class="pr">align-items</span>    : <span class="val">center</span>;       <span class="cm">/* centrado vertical */</span>
+  <span class="pr">align-items</span>    : <span class="val">baseline</span>;     <span class="cm">/* alinea por línea base del texto */</span>
+
+  <span class="cm">/* Envolver elementos */</span>
+  <span class="pr">flex-wrap</span>      : <span class="val">nowrap</span>;        <span class="cm">/* no envuelve (defecto) */</span>
+  <span class="pr">flex-wrap</span>      : <span class="val">wrap</span>;          <span class="cm">/* envuelve a la siguiente línea */</span>
+  <span class="pr">flex-wrap</span>      : <span class="val">wrap-reverse</span>; <span class="cm">/* envuelve hacia arriba */</span>
+
+  <span class="cm">/* Espacio entre elementos */</span>
+  <span class="pr">gap</span>            : <span class="val">1rem</span>;
+  <span class="pr">gap</span>            : <span class="val">1rem 2rem</span>;     <span class="cm">/* row-gap · column-gap */</span>
+  <span class="pr">row-gap</span>        : <span class="val">1rem</span>;
+  <span class="pr">column-gap</span>     : <span class="val">2rem</span>;
+
+  <span class="cm">/* Shorthand flex-flow */</span>
+  <span class="pr">flex-flow</span>      : <span class="val">row wrap</span>;      <span class="cm">/* direction + wrap */</span>
+}
+
+<span class="cm">/* ─── PROPIEDADES DE LOS ÍTEMS FLEX ─── */</span>
+<span class="sel">.item</span> {
+  <span class="cm">/* Crecimiento: qué fracción del espacio libre toma */</span>
+  <span class="pr">flex-grow</span>  : <span class="nm">0</span>;    <span class="cm">/* defecto: no crece */</span>
+  <span class="pr">flex-grow</span>  : <span class="nm">1</span>;    <span class="cm">/* crece proporcionalmente */</span>
+
+  <span class="cm">/* Encogimiento: cuánto puede encoger si no cabe */</span>
+  <span class="pr">flex-shrink</span>: <span class="nm">1</span>;    <span class="cm">/* defecto: puede encogerse */</span>
+  <span class="pr">flex-shrink</span>: <span class="nm">0</span>;    <span class="cm">/* no se encoge */</span>
+
+  <span class="cm">/* Tamaño base antes de distribuir el espacio libre */</span>
+  <span class="pr">flex-basis</span> : <span class="val">auto</span>; <span class="cm">/* tamaño propio */</span>
+  <span class="pr">flex-basis</span> : <span class="val">200px</span>;
+
+  <span class="cm">/* Shorthand flex */</span>
+  <span class="pr">flex</span>: <span class="nm">1</span>;           <span class="cm">/* flex: 1 1 0% */</span>
+  <span class="pr">flex</span>: <span class="val">0 0 200px</span>;  <span class="cm">/* no crece, no encoge, base 200px */</span>
+  <span class="pr">flex</span>: <span class="val">auto</span>;        <span class="cm">/* flex: 1 1 auto */</span>
+  <span class="pr">flex</span>: <span class="val">none</span>;        <span class="cm">/* flex: 0 0 auto */</span>
+
+  <span class="cm">/* Alineación individual (sobreescribe align-items del padre) */</span>
+  <span class="pr">align-self</span>: <span class="val">center</span> | <span class="val">flex-start</span> | <span class="val">flex-end</span> | <span class="val">stretch</span>;
+
+  <span class="cm">/* Orden de aparición */</span>
+  <span class="pr">order</span>: <span class="nm">0</span>;          <span class="cm">/* defecto */</span>
+  <span class="pr">order</span>: <span class="nm">-1</span>;         <span class="cm">/* aparece primero */</span>
+  <span class="pr">order</span>: <span class="nm">99</span>;         <span class="cm">/* aparece al final */</span>
+}</code></pre>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-label">Ejemplos de Flexbox en vivo</div>
+        <div class="preview-body">
+          <p style="font-size:.75rem;color:#666;margin-bottom:.5rem;font-family:monospace">justify-content: space-between | align-items: center</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:#f0f4ff;padding:.7rem;border-radius:6px;gap:.4rem">
+            <div style="background:#1a4fa0;color:#fff;padding:.4rem .8rem;border-radius:4px;font-size:.75rem;font-family:monospace">A</div>
+            <div style="background:#1a4fa0;color:#fff;padding:.6rem .8rem;border-radius:4px;font-size:.75rem;font-family:monospace">B (más alto)</div>
+            <div style="background:#1a4fa0;color:#fff;padding:.4rem .8rem;border-radius:4px;font-size:.75rem;font-family:monospace">C</div>
+            <div style="background:#1a4fa0;color:#fff;padding:.4rem .8rem;border-radius:4px;font-size:.75rem;font-family:monospace">D</div>
+          </div>
+          <p style="font-size:.75rem;color:#666;margin:.7rem 0 .5rem;font-family:monospace">flex-wrap: wrap | gap: .5rem</p>
+          <div style="display:flex;flex-wrap:wrap;gap:.5rem;background:#f0fff4;padding:.7rem;border-radius:6px">
+            <div style="background:#1d9e75;color:#fff;padding:.35rem .7rem;border-radius:4px;font-size:.72rem;font-family:monospace">item 1</div>
+            <div style="background:#1d9e75;color:#fff;padding:.35rem .7rem;border-radius:4px;font-size:.72rem;font-family:monospace">item 2</div>
+            <div style="background:#1d9e75;color:#fff;padding:.35rem .7rem;border-radius:4px;font-size:.72rem;font-family:monospace">item 3</div>
+            <div style="background:#1d9e75;color:#fff;padding:.35rem .7rem;border-radius:4px;font-size:.72rem;font-family:monospace">item 4</div>
+            <div style="background:#1d9e75;color:#fff;padding:.35rem .7rem;border-radius:4px;font-size:.72rem;font-family:monospace">item 5</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         10. CSS GRID
+    ══════════════════════════════════════ -->
+    <section class="gs" id="grid">
+      <p class="gs-tag">Capítulo 10 · Layout moderno</p>
+      <h2>CSS Grid <span class="nivel n2">Intermedio</span></h2>
+      <div class="dif"><span class="dif-lbl">Dificultad</span><div class="dif-bar"><div class="dif-fill d4"></div></div></div>
+
+      <p>CSS Grid es el sistema de layout <strong>bidimensional</strong>: maneja filas y columnas simultáneamente. Es la herramienta más poderosa para crear layouts complejos de página.</p>
+
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">CSS Grid completo</span></div>
+        <pre><code><span class="cm">/* ─── CONTENEDOR GRID ─── */</span>
+<span class="sel">.grid</span> {
+  <span class="pr">display</span>: <span class="val">grid</span>;
+
+  <span class="cm">/* Definir columnas */</span>
+  <span class="pr">grid-template-columns</span>: <span class="val">200px 200px 200px</span>;  <span class="cm">/* 3 col fijas */</span>
+  <span class="pr">grid-template-columns</span>: <span class="nm">1fr 2fr 1fr</span>;         <span class="cm">/* fracciones */</span>
+  <span class="pr">grid-template-columns</span>: <span class="fn2">repeat</span>(<span class="nm">3</span>, <span class="nm">1fr</span>);      <span class="cm">/* 3 iguales */</span>
+  <span class="pr">grid-template-columns</span>: <span class="fn2">repeat</span>(<span class="val">auto-fill</span>, <span class="fn2">minmax</span>(<span class="val">250px</span>, <span class="nm">1fr</span>)); <span class="cm">/* responsivo automático */</span>
+
+  <span class="cm">/* Definir filas */</span>
+  <span class="pr">grid-template-rows</span>   : <span class="val">auto 1fr auto</span>;     <span class="cm">/* header · main · footer */</span>
+  <span class="pr">grid-auto-rows</span>       : <span class="val">200px</span>;            <span class="cm">/* altura fija para filas implícitas */</span>
+  <span class="pr">grid-auto-rows</span>       : <span class="fn2">minmax</span>(<span class="val">100px</span>, <span class="val">auto</span>);<span class="cm">/* min 100px, crece con contenido */</span>
+
+  <span class="cm">/* Espaciado */</span>
+  <span class="pr">gap</span>: <span class="val">1.5rem</span>;
+  <span class="pr">column-gap</span>: <span class="val">2rem</span>;
+  <span class="pr">row-gap</span>   : <span class="val">1rem</span>;
+
+  <span class="cm">/* Alineación de todos los ítems */</span>
+  <span class="pr">justify-items</span>  : <span class="val">start</span> | <span class="val">end</span> | <span class="val">center</span> | <span class="val">stretch</span>;
+  <span class="pr">align-items</span>    : <span class="val">start</span> | <span class="val">end</span> | <span class="val">center</span> | <span class="val">stretch</span>;
+
+  <span class="cm">/* Alineación del grid entero en el contenedor */</span>
+  <span class="pr">justify-content</span>: <span class="val">center</span>;
+  <span class="pr">align-content</span>  : <span class="val">center</span>;
+
+  <span class="cm">/* Áreas nombradas */</span>
+  <span class="pr">grid-template-areas</span>:
+    <span class="st">"header header header"</span>
+    <span class="st">"sidebar main    main"</span>
+    <span class="st">"footer  footer  footer"</span>;
+}
+
+<span class="cm">/* ─── ÍTEM GRID ─── */</span>
+<span class="sel">.header</span>  { <span class="pr">grid-area</span>: <span class="val">header</span>; }
+<span class="sel">.sidebar</span> { <span class="pr">grid-area</span>: <span class="val">sidebar</span>; }
+<span class="sel">.main</span>    { <span class="pr">grid-area</span>: <span class="val">main</span>; }
+<span class="sel">.footer</span>  { <span class="pr">grid-area</span>: <span class="val">footer</span>; }
+
+<span class="cm">/* Posicionamiento manual */</span>
+<span class="sel">.item-especial</span> {
+  <span class="pr">grid-column</span>: <span class="nm">1</span> / <span class="nm">3</span>;   <span class="cm">/* desde col 1 hasta col 3 */</span>
+  <span class="pr">grid-column</span>: <span class="nm">1</span> / <span class="val">-1</span>;  <span class="cm">/* de extremo a extremo */</span>
+  <span class="pr">grid-column</span>: <span class="val">span</span> <span class="nm">2</span>;   <span class="cm">/* ocupa 2 columnas */</span>
+  <span class="pr">grid-row</span>   : <span class="nm">1</span> / <span class="nm">3</span>;
+  <span class="pr">align-self</span> : <span class="val">center</span>;
+  <span class="pr">justify-self</span>: <span class="val">end</span>;
+}</code></pre>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-label">Grid de 3 columnas con auto-fill</div>
+        <div class="preview-body">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem">
+            <div style="background:#8b4a8b;color:#fff;padding:.6rem;border-radius:5px;text-align:center;font-family:monospace;font-size:.72rem">1</div>
+            <div style="background:#8b4a8b;color:#fff;padding:.6rem;border-radius:5px;text-align:center;font-family:monospace;font-size:.72rem">2</div>
+            <div style="background:#8b4a8b;color:#fff;padding:.6rem;border-radius:5px;text-align:center;font-family:monospace;font-size:.72rem">3</div>
+            <div style="background:#6a3a8b;color:#fff;padding:.6rem;border-radius:5px;text-align:center;font-family:monospace;font-size:.72rem;grid-column:span 2">span 2 columnas</div>
+            <div style="background:#8b4a8b;color:#fff;padding:.6rem;border-radius:5px;text-align:center;font-family:monospace;font-size:.72rem">5</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         11. RESPONSIVO
+    ══════════════════════════════════════ -->
+    <section class="gs" id="responsivo">
+      <p class="gs-tag">Capítulo 11 · Layout moderno</p>
+      <h2>Diseño responsivo <span class="nivel n2">Intermedio</span></h2>
+
+      <p>El diseño responsivo adapta la página a distintos tamaños de pantalla. La estrategia principal son las <strong>Media Queries</strong>.</p>
+
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">Media Queries completas</span></div>
+        <pre><code><span class="cm">/* ─── BREAKPOINTS ESTÁNDAR ─── */</span>
+<span class="cm">/* Mobile First: estilos base para móvil,
+   luego se sobreescriben para pantallas más grandes */</span>
+
+<span class="sel">.grid</span> { <span class="pr">grid-template-columns</span>: <span class="nm">1fr</span>; }  <span class="cm">/* móvil: 1 col */</span>
+
+<span class="at2">@media</span> (<span class="pr">min-width</span>: <span class="val">640px</span>)  {          <span class="cm">/* ≥ sm */</span>
+  <span class="sel">.grid</span> { <span class="pr">grid-template-columns</span>: <span class="fn2">repeat</span>(<span class="nm">2</span>, <span class="nm">1fr</span>); }
+}
+<span class="at2">@media</span> (<span class="pr">min-width</span>: <span class="val">768px</span>)  {          <span class="cm">/* ≥ md (tablet) */</span>
+  <span class="sel">.sidebar</span> { <span class="pr">display</span>: <span class="val">block</span>; }
+}
+<span class="at2">@media</span> (<span class="pr">min-width</span>: <span class="val">1024px</span>) {          <span class="cm">/* ≥ lg (desktop) */</span>
+  <span class="sel">.grid</span> { <span class="pr">grid-template-columns</span>: <span class="fn2">repeat</span>(<span class="nm">3</span>, <span class="nm">1fr</span>); }
+}
+<span class="at2">@media</span> (<span class="pr">min-width</span>: <span class="val">1280px</span>) {          <span class="cm">/* ≥ xl */</span>
+  <span class="sel">.contenedor</span> { <span class="pr">max-width</span>: <span class="val">1280px</span>; <span class="pr">margin</span>: <span class="val">0 auto</span>; }
+}
+
+<span class="cm">/* ─── OTROS TIPOS DE QUERY ─── */</span>
+<span class="at2">@media</span> (<span class="pr">max-width</span>: <span class="val">767px</span>) {           <span class="cm">/* solo móvil */</span>
+  <span class="sel">.nav-desktop</span> { <span class="pr">display</span>: <span class="val">none</span>; }
+}
+<span class="at2">@media</span> (<span class="pr">orientation</span>: <span class="val">landscape</span>) {     <span class="cm">/* pantalla horizontal */</span>
+  <span class="sel">.hero</span> { <span class="pr">min-height</span>: <span class="val">60vh</span>; }
+}
+<span class="at2">@media</span> (<span class="pr">prefers-color-scheme</span>: <span class="val">dark</span>) { <span class="cm">/* modo oscuro del sistema */</span>
+  <span class="sel">body</span> { <span class="pr">background</span>: <span class="val">#000</span>; <span class="pr">color</span>: <span class="val">#fff</span>; }
+}
+<span class="at2">@media</span> (<span class="pr">prefers-reduced-motion</span>: <span class="val">reduce</span>) { <span class="cm">/* sin animaciones */</span>
+  <span class="sel">*</span> { <span class="pr">animation</span>: <span class="val">none</span> <span class="kw">!important</span>; }
+}
+<span class="at2">@media</span> (<span class="pr">print</span>) {                         <span class="cm">/* al imprimir */</span>
+  <span class="sel">.nav, .sidebar</span> { <span class="pr">display</span>: <span class="val">none</span>; }
+}
+
+<span class="cm">/* ─── CONTAINER QUERIES (CSS moderno) ─── */</span>
+<span class="sel">.padre</span> { <span class="pr">container-type</span>: <span class="val">inline-size</span>; }
+<span class="at2">@container</span> (<span class="pr">min-width</span>: <span class="val">400px</span>) {
+  <span class="sel">.card</span> { <span class="pr">flex-direction</span>: <span class="val">row</span>; }
+}
+
+<span class="cm">/* ─── IMÁGENES RESPONSIVAS ─── */</span>
+<span class="sel">img</span> {
+  <span class="pr">max-width</span> : <span class="val">100%</span>;
+  <span class="pr">height</span>    : <span class="val">auto</span>;
+  <span class="pr">display</span>   : <span class="val">block</span>;
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         12. VARIABLES CSS
+    ══════════════════════════════════════ -->
+    <section class="gs" id="variables">
+      <p class="gs-tag">Capítulo 12 · CSS3 Avanzado</p>
+      <h2>Variables CSS (Custom Properties) <span class="nivel n2">Intermedio</span></h2>
+
+      <p>Las variables CSS (también llamadas <em>custom properties</em>) permiten almacenar valores reutilizables, crear sistemas de diseño consistentes y cambiar temas fácilmente.</p>
+
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">Variables CSS · Sistema de diseño</span></div>
+        <pre><code><span class="cm">/* ─── DEFINICIÓN: siempre empiezan con -- ─── */</span>
+<span class="sel">:root</span> {
+  <span class="cm">/* Sistema de colores */</span>
+  <span class="vr">--color-primario</span>   : <span class="val">#1a4fa0</span>;
+  <span class="vr">--color-acento</span>     : <span class="val">#5ba3f5</span>;
+  <span class="vr">--color-fondo</span>      : <span class="val">#f5f0e8</span>;
+  <span class="vr">--color-texto</span>      : <span class="val">#1a1a1a</span>;
+
+  <span class="cm">/* Tipografía */</span>
+  <span class="vr">--fuente-principal</span> : <span class="st">'Raleway'</span>, <span class="val">sans-serif</span>;
+  <span class="vr">--fs-base</span>          : <span class="val">16px</span>;
+  <span class="vr">--fs-titulo</span>        : <span class="val">2rem</span>;
+
+  <span class="cm">/* Espaciado */</span>
+  <span class="vr">--espacio-sm</span>       : <span class="val">0.5rem</span>;
+  <span class="vr">--espacio-md</span>       : <span class="val">1rem</span>;
+  <span class="vr">--espacio-lg</span>       : <span class="val">2rem</span>;
+
+  <span class="cm">/* Radios y sombras */</span>
+  <span class="vr">--radio-card</span>       : <span class="val">12px</span>;
+  <span class="vr">--sombra-card</span>      : <span class="val">0 4px 20px rgba(0,0,0,.1)</span>;
+  <span class="vr">--transicion</span>       : <span class="val">all .25s ease</span>;
+}
+
+<span class="cm">/* ─── USO CON var() ─── */</span>
+<span class="sel">.card</span> {
+  <span class="pr">background</span>  : <span class="fn2">var</span>(<span class="vr">--color-fondo</span>);
+  <span class="pr">font-family</span> : <span class="fn2">var</span>(<span class="vr">--fuente-principal</span>);
+  <span class="pr">padding</span>     : <span class="fn2">var</span>(<span class="vr">--espacio-lg</span>);
+  <span class="pr">border-radius</span>: <span class="fn2">var</span>(<span class="vr">--radio-card</span>);
+  <span class="pr">box-shadow</span>  : <span class="fn2">var</span>(<span class="vr">--sombra-card</span>);
+  <span class="pr">transition</span>  : <span class="fn2">var</span>(<span class="vr">--transicion</span>);
+}
+
+<span class="cm">/* ─── VALOR POR DEFECTO (fallback) ─── */</span>
+<span class="sel">.elemento</span> {
+  <span class="pr">color</span>: <span class="fn2">var</span>(<span class="vr">--color-especial</span>, <span class="val">#333</span>);  <span class="cm">/* usa #333 si no existe */</span>
+}
+
+<span class="cm">/* ─── CAMBIAR TEMA CON MEDIA QUERY ─── */</span>
+<span class="at2">@media</span> (<span class="pr">prefers-color-scheme</span>: <span class="val">dark</span>) {
+  <span class="sel">:root</span> {
+    <span class="vr">--color-fondo</span>: <span class="val">#0d0f14</span>;
+    <span class="vr">--color-texto</span>: <span class="val">#e8eaf2</span>;
+  }
+}
+
+<span class="cm">/* ─── VARIABLES LOCALES (solo para ese componente) ─── */</span>
+<span class="sel">.boton</span> {
+  <span class="vr">--btn-bg</span>: <span class="fn2">var</span>(<span class="vr">--color-primario</span>);
+  <span class="pr">background</span>: <span class="fn2">var</span>(<span class="vr">--btn-bg</span>);
+}
+<span class="sel">.boton.peligro</span> { <span class="vr">--btn-bg</span>: <span class="val">#e24b4a</span>; }  <span class="cm">/* sobreescribe solo localmente */</span>
+
+<span class="cm">/* ─── USAR EN CALC() ─── */</span>
+<span class="sel">:root</span> { <span class="vr">--columnas</span>: <span class="nm">3</span>; }
+<span class="sel">.item</span> {
+  <span class="pr">width</span>: <span class="fn2">calc</span>(<span class="val">100%</span> / <span class="fn2">var</span>(<span class="vr">--columnas</span>) - <span class="val">1rem</span>);
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         13. TRANSICIONES
+    ══════════════════════════════════════ -->
+    <section class="gs" id="transiciones">
+      <p class="gs-tag">Capítulo 13 · CSS3 Avanzado</p>
+      <h2>Transiciones <span class="nivel n2">Intermedio</span></h2>
+
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">Transiciones CSS</span></div>
+        <pre><code><span class="sel">.boton</span> {
+  <span class="pr">background</span>  : <span class="val">#1a4fa0</span>;
+  <span class="pr">color</span>       : <span class="val">white</span>;
+  <span class="pr">padding</span>     : <span class="val">.6rem 1.4rem</span>;
+  <span class="pr">border-radius</span>: <span class="val">8px</span>;
+
+  <span class="cm">/* transition: propiedad | duración | función | retardo */</span>
+  <span class="pr">transition</span>: <span class="pr">background</span> <span class="val">.25s</span> <span class="fn2">ease</span>;
+
+  <span class="cm">/* Múltiples propiedades */</span>
+  <span class="pr">transition</span>:
+    <span class="pr">background</span>  <span class="val">.25s</span> <span class="fn2">ease</span>,
+    <span class="pr">transform</span>   <span class="val">.2s</span>  <span class="fn2">ease</span>,
+    <span class="pr">box-shadow</span>  <span class="val">.25s</span> <span class="fn2">ease</span>;
+
+  <span class="cm">/* O simplemente: */</span>
+  <span class="pr">transition</span>: <span class="val">all .25s ease</span>;
+}
+
+<span class="sel">.boton:hover</span> {
+  <span class="pr">background</span>: <span class="val">#3a7bd5</span>;
+  <span class="pr">transform</span> : <span class="fn2">translateY</span>(<span class="val">-2px</span>);
+  <span class="pr">box-shadow</span>: <span class="val">0 8px 24px rgba(26,79,160,.35)</span>;
+}
+
+<span class="cm">/* ─── FUNCIONES DE TEMPORIZACIÓN ─── */</span>
+<span class="sel">.el</span> { <span class="pr">transition-timing-function</span>:
+  <span class="fn2">ease</span>;           <span class="cm">/* suave al inicio y fin (defecto) */</span>
+  <span class="fn2">linear</span>;         <span class="cm">/* velocidad constante */</span>
+  <span class="fn2">ease-in</span>;        <span class="cm">/* acelera al entrar */</span>
+  <span class="fn2">ease-out</span>;       <span class="cm">/* desacelera al salir */</span>
+  <span class="fn2">ease-in-out</span>;    <span class="cm">/* suave en ambos extremos */</span>
+  <span class="fn2">cubic-bezier</span>(<span class="nm">.17</span>,<span class="nm">.67</span>,<span class="nm">.83</span>,<span class="nm">.67</span>); <span class="cm">/* curva personalizada */</span>
+  <span class="fn2">steps</span>(<span class="nm">4</span>, <span class="val">end</span>);  <span class="cm">/* movimiento escalonado */</span>
+}</code></pre>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-label">Botón con hover — mueve el cursor encima</div>
+        <div class="preview-body" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+          <button style="background:#1a4fa0;color:#fff;border:none;padding:.55rem 1.3rem;border-radius:8px;font-size:.85rem;cursor:pointer;transition:all .25s ease;font-family:Raleway,sans-serif" onmouseover="this.style.background='#3a7bd5';this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(26,79,160,.4)'" onmouseout="this.style.background='#1a4fa0';this.style.transform='none';this.style.boxShadow='none'">Hover aquí</button>
+          <button style="background:white;color:#1d9e75;border:2px solid #1d9e75;padding:.5rem 1.2rem;border-radius:8px;font-size:.85rem;cursor:pointer;transition:all .2s;font-family:Raleway,sans-serif" onmouseover="this.style.background='#1d9e75';this.style.color='white';this.style.transform='scale(1.05)'" onmouseout="this.style.background='white';this.style.color='#1d9e75';this.style.transform='scale(1)'">Outline</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         14. ANIMACIONES
+    ══════════════════════════════════════ -->
+    <section class="gs" id="animaciones">
+      <p class="gs-tag">Capítulo 14 · CSS3 Avanzado</p>
+      <h2>Animaciones CSS <span class="nivel n3">Avanzado</span></h2>
+      <div class="dif"><span class="dif-lbl">Dificultad</span><div class="dif-bar"><div class="dif-fill d4"></div></div></div>
+
+      <div class="cw">
+        <div class="cw-header"><div class="cw-dots"><span></span><span></span><span></span></div><span class="cw-lang">@keyframes y animation</span></div>
+        <pre><code><span class="cm">/* ─── DEFINIR LA ANIMACIÓN con @keyframes ─── */</span>
+<span class="at2">@keyframes</span> <span class="fn2">fadeInUp</span> {
+  <span class="kw">from</span> {
+    <span class="pr">opacity</span>  : <span class="nm">0</span>;
+    <span class="pr">transform</span>: <span class="fn2">translateY</span>(<span class="val">20px</span>);
+  }
+  <span class="kw">to</span> {
+    <span class="pr">opacity</span>  : <span class="nm">1</span>;
+    <span class="pr">transform</span>: <span class="fn2">translateY</span>(<span class="val">0</span>);
+  }
+}
+
+<span class="at2">@keyframes</span> <span class="fn2">spin</span> {
+  <span class="kw">from</span> { <span class="pr">transform</span>: <span class="fn2">rotate</span>(<span class="val">0deg</span>); }
+  <span class="kw">to</span>   { <span class="pr">transform</span>: <span class="fn2">rotate</span>(<span class="val">360deg</span>); }
+}
+
+<span class="at2">@keyframes</span> <span class="fn2">pulso</span> {
+  <span class="nm">0%</span>, <span class="nm">100%</span> { <span class="pr">transform</span>: <span class="fn2">scale</span>(<span class="nm">1</span>);    <span class="pr">opacity</span>: <span class="nm">1</span>; }
+  <span class="nm">50%</span>       { <span class="pr">transform</span>: <span class="fn2">scale</span>(<span class="nm">1.08</span>); <span class="pr">opacity</span>: <span class="nm">.8</span>; }
+}
+
+<span class="at2">@keyframes</span> <span class="fn2">shimmer</span> {
+  <span class="nm">0%</span>   { <span class="pr">background-position</span>: <span class="val">-200% 0</span>; }
+  <span class="nm">100%</span> { <span class="pr">background-position</span>:  <span class="val">200% 0</span>; }
+}
+
+<span class="cm">/* ─── APLICAR LA ANIMACIÓN ─── */</span>
+<span class="sel">.elemento</span> {
+  <span class="cm">/* animation: nombre | duración | easing | retardo | repeticiones | dirección | fill-mode */</span>
+  <span class="pr">animation</span>: <span class="fn2">fadeInUp</span> <span class="val">.6s</span> <span class="fn2">ease</span> <span class="val">0s</span> <span class="nm">1</span> <span class="val">normal</span> <span class="val">both</span>;
+
+  <span class="cm">/* Propiedades individuales */</span>
+  <span class="pr">animation-name</span>            : <span class="fn2">fadeInUp</span>;
+  <span class="pr">animation-duration</span>        : <span class="val">.6s</span>;
+  <span class="pr">animation-timing-function</span> : <span class="fn2">ease</span>;
+  <span class="pr">animation-delay</span>           : <span class="val">.2s</span>;           <span class="cm">/* retardo */</span>
+  <span class="pr">animation-iteration-count</span> : <span class="nm">1</span>;             <span class="cm">/* veces (infinite) */</span>
+  <span class="pr">animation-direction</span>       : <span class="val">normal</span>;        <span class="cm">/* normal|reverse|alternate */</span>
+  <span class="pr">animation-fill-mode</span>       : <span class="val">both</span>;          <span class="cm">/* estado al terminar */</span>
+  <span class="pr">animation-play-state</span>      : <span class="val">running</span>;       <span class="cm">/* paused|running */</span>
+}
+
+<span class="cm">/* ─── ANIDAMIENTO DE ENTRADAS ESCALONADAS ─── */</span>
+<span class="sel">.item:nth-child(1)</span> { <span class="pr">animation-delay</span>: <span class="val">0s</span>; }
+<span class="sel">.item:nth-child(2)</span> { <span class="pr">animation-delay</span>: <span class="val">.1s</span>; }
+<span class="sel">.item:nth-child(3)</span> { <span class="pr">animation-delay</span>: <span class="val">.2s</span>; }
+
+<span class="cm">/* ─── SKELETON LOADING ─── */</span>
+<span class="sel">.skeleton</span> {
+  <span class="pr">background</span>: <span class="fn2">linear-gradient</span>(
+    <span class="val">90deg</span>,
+    <span class="val">#e0e0e0 25%</span>, <span class="val">#f0f0f0 50%</span>, <span class="val">#e0e0e0 75%</span>
+  );
+  <span class="pr">background-size</span>: <span class="val">200% 100%</span>;
+  <span class="pr">animation</span>: <span class="fn2">shimmer</span> <span class="val">1.5s</span> <span class="fn2">linear</span> <span class="val">infinite</span>;
+}</code></pre>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-label">Animaciones en vivo</div>
+        <div class="preview-body" style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;min-height:80px">
+          <div style="width:44px;height:44px;border-radius:50%;border:3px solid #1a4fa0;border-top-color:transparent;animation:spin 1s linear infinite"></div>
+          <div style="width:40px;height:40px;background:#1d9e75;border-radius:8px;animation:pulso 1.5s ease-in-out infinite"></div>
+          <div style="height:16px;width:160px;border-radius:8px;background:linear-gradient(90deg,#e0e0e0 25%,#f0f0f0 50%,#e0e0e0 75%);background-size:200% 100%;animation:shimmer 1.5s linear infinite"></div>
+          <style>@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}</style>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         15. BUENAS PRÁCTICAS
+    ══════════════════════════════════════ -->
+    <section class="gs" id="buenas-practicas">
+      <p class="gs-tag">Capítulo 15 · Cierre</p>
+      <h2>Buenas prácticas y checklist final</h2>
+
+      <h3>Arquitectura y organización del CSS</h3>
+      <ul>
+        <li>✅ <strong>Metodología BEM:</strong> nombra clases como <code class="ic">.bloque__elemento--modificador</code> para evitar conflictos.</li>
+        <li>✅ <strong>Variables CSS globales</strong> en <code class="ic">:root</code> para colores, fuentes y espaciados.</li>
+        <li>✅ <strong>Mobile First:</strong> estilos base para móvil, y <code class="ic">min-width</code> para ampliar.</li>
+        <li>✅ Evita selectores <strong>excesivamente anidados</strong> — máximo 3 niveles.</li>
+        <li>✅ Prefiere <strong>clases</strong> sobre IDs para estilos reutilizables.</li>
+        <li>✅ Evita <code class="ic">!important</code> — indica un problema de especificidad que debe resolverse.</li>
+        <li>✅ Agrupa las propiedades: primero posición/display, luego dimensiones, luego estética.</li>
+      </ul>
+
+      <h3>Performance</h3>
+      <ul>
+        <li>✅ Usa <code class="ic">transform</code> y <code class="ic">opacity</code> para animaciones — el navegador las optimiza con GPU.</li>
+        <li>✅ Añade <code class="ic">will-change: transform</code> solo a elementos con animaciones complejas.</li>
+        <li>✅ Evita animar <code class="ic">width</code>, <code class="ic">height</code>, <code class="ic">top</code>, <code class="ic">left</code> — causan reflow (costoso).</li>
+        <li>✅ Comprime el CSS con herramientas como cssnano o la opción de minificación en tu bundler.</li>
+      </ul>
+
+      <h3>Herramientas esenciales</h3>
+      <table class="ptable">
+        <tr><th>Herramienta</th><th>Para qué</th></tr>
+        <tr><td><strong>VS Code + extensión CSS Peek</strong></td><td>Navegar entre HTML y CSS fácilmente</td></tr>
+        <tr><td><strong>DevTools (F12 → Estilos)</strong></td><td>Editar CSS en tiempo real, ver box model visual</td></tr>
+        <tr><td><strong>CSS Validator (W3C)</strong></td><td>Encontrar errores de sintaxis en el CSS</td></tr>
+        <tr><td><strong>Can I Use</strong></td><td>Verificar compatibilidad de propiedades modernas</td></tr>
+        <tr><td><strong>Flexbox Froggy / Grid Garden</strong></td><td>Juegos interactivos para practicar Flexbox y Grid</td></tr>
+        <tr><td><strong>cubic-bezier.com</strong></td><td>Crear curvas de animación personalizadas visualmente</td></tr>
+        <tr><td><strong>CSS-Tricks.com</strong></td><td>Guía de referencia completa con ejemplos</td></tr>
+        <tr><td><strong>Autoprefixer</strong></td><td>Añade prefijos de vendor automáticamente</td></tr>
+      </table>
+
+      <div class="tip"><strong>🚀 Siguiente paso:</strong> Con CSS3 dominado, el flujo natural es aprender <strong>JavaScript</strong> para manipular el DOM y los estilos dinámicamente, y después explorar frameworks como <strong>Tailwind CSS</strong> (utilidades) o <strong>SASS/SCSS</strong> (preprocesador) para proyectos más grandes.</div>
+    </section>
+
+  </main>
+</div><!-- /layout -->
+
+<footer>
+  <p>
+    <strong>Escuela:</strong> CBTIS 144
+    <span class="sep">·</span>
+    <strong>Especialidad:</strong> Inteligencia Artificial
+  </p>
+  <p>
+    <strong>Creado por:</strong> Santiago Fonseca Sanchez
+    <span class="sep">·</span>
+    Cultura Digital 2 &copy; 2026
+  </p>
+</footer>
+
+<script>
+  const links = document.querySelectorAll('.sb-link');
+  const sects = document.querySelectorAll('.gs');
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`.sb-link[href="#${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -65% 0px' });
+
+  sects.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

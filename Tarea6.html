@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Actividad 6 – Conceptos Generales de Python</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --surface2:  #1c2333;
+      --border:    #2a3548;
+      --accent:    #3b82f6;
+      --accent2:   #60a5fa;
+      --muted:     #8b9ab3;
+      --text:      #cdd9f0;
+      --text-dim:  #7a8a9e;
+      --green:     #3fb950;
+      --yellow:    #d29922;
+      --purple:    #bc8cff;
+      --red:       #f85149;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Sora', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── BACK BUTTON ── */
+    .back-btn {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.5rem;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Sora', sans-serif;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      padding: .5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    .back-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .back-btn svg { width: 14px; height: 14px; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      height: 280px;
+      display: flex;
+      align-items: flex-end;
+      padding: 2rem 2.5rem;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(13,17,23,.3) 0%, rgba(13,17,23,.85) 60%, var(--bg) 100%),
+        url('https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=1200&q=80') center/cover no-repeat;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(59,130,246,.18);
+      border: 1px solid rgba(59,130,246,.45);
+      color: var(--accent2);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .25rem .75rem;
+      border-radius: 20px;
+      margin-bottom: .75rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+    }
+    .hero h1 span { color: var(--accent2); }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 2.5rem;
+      font-size: .95rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+    .intro-card strong { color: var(--text); }
+
+    /* ── SECTION HEADER ── */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 1.2rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── CONCEPT CARDS ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      transition: border-color .25s, transform .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-icon {
+      font-size: 1.6rem;
+      margin-bottom: .6rem;
+      display: block;
+    }
+    .card h3 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: .4rem;
+    }
+    .card p { font-size: .84rem; color: var(--muted); line-height: 1.65; }
+    .card-accent-line {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-section { margin-bottom: 2.5rem; }
+    .code-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .code-header {
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      padding: .6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .code-header span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--muted);
+    }
+    .dots { display: flex; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: var(--red); }
+    .dot-y { background: var(--yellow); }
+    .dot-g { background: var(--green); }
+    pre {
+      padding: 1.4rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .82rem;
+      line-height: 1.75;
+    }
+    .kw  { color: var(--purple); }
+    .fn  { color: var(--accent2); }
+    .str { color: var(--green); }
+    .cm  { color: var(--text-dim); font-style: italic; }
+    .nm  { color: var(--yellow); }
+    .op  { color: var(--red); }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 2.5rem;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { background: var(--surface2); }
+    th {
+      padding: .7rem 1rem;
+      text-align: left;
+      font-size: .78rem;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: .7rem 1rem;
+      font-size: .85rem;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface2); }
+    td code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      background: rgba(59,130,246,.12);
+      color: var(--accent2);
+      padding: .15rem .4rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="INDEX.html" class="back-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    Volver al inicio
+  </a>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Actividad 6</span>
+      <h1>Conceptos Generales<br>de <span>Python</span></h1>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- INTRO -->
+    <div class="intro-card">
+      <strong>Python</strong> es un lenguaje de programación de alto nivel, interpretado y de propósito general.
+      Su filosofía de diseño hace énfasis en la legibilidad del código, usando una sintaxis limpia que permite
+      expresar conceptos en pocas líneas. Es ideal para principiantes y poderoso para expertos.
+    </div>
+
+    <!-- CONCEPTOS -->
+    <p class="section-title">Conceptos Clave</p>
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-accent-line" style="background: var(--accent);"></div>
+        <span class="card-icon">🐍</span>
+        <h3>Lenguaje Interpretado</h3>
+        <p>Python ejecuta el código línea por línea a través de un intérprete, sin necesidad de compilación previa. Facilita la depuración inmediata.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent-line" style="background: var(--purple);"></div>
+        <span class="card-icon">📦</span>
+        <h3>Tipado Dinámico</h3>
+        <p>No es necesario declarar el tipo de una variable. Python lo infiere automáticamente en tiempo de ejecución según el valor asignado.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent-line" style="background: var(--green);"></div>
+        <span class="card-icon">🔁</span>
+        <h3>Estructuras de Control</h3>
+        <p>Incluye <code>if/elif/else</code>, bucles <code>for</code> y <code>while</code>, y manejo de excepciones con <code>try/except</code>.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent-line" style="background: var(--yellow);"></div>
+        <span class="card-icon">🗂️</span>
+        <h3>Estructuras de Datos</h3>
+        <p>Listas, tuplas, conjuntos y diccionarios son tipos nativos muy potentes que permiten organizar y manipular datos con facilidad.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent-line" style="background: var(--red);"></div>
+        <span class="card-icon">⚙️</span>
+        <h3>Funciones y Módulos</h3>
+        <p>Las funciones se definen con <code>def</code>. Python cuenta con una extensa biblioteca estándar y miles de paquetes en PyPI.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-accent-line" style="background: var(--accent2);"></div>
+        <span class="card-icon">🏗️</span>
+        <h3>Programación Orientada a Objetos</h3>
+        <p>Soporta clases, herencia, encapsulamiento y polimorfismo. Todo en Python es un objeto, incluyendo funciones y números.</p>
+      </div>
+
+    </div>
+
+    <!-- TIPOS DE DATOS -->
+    <p class="section-title">Tipos de Datos Primitivos</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Keyword</th>
+            <th>Ejemplo</th>
+            <th>Descripción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Entero</td><td><code>int</code></td><td><code>42</code></td><td>Números sin decimales, positivos o negativos</td></tr>
+          <tr><td>Flotante</td><td><code>float</code></td><td><code>3.14</code></td><td>Números con punto decimal (doble precisión)</td></tr>
+          <tr><td>Cadena</td><td><code>str</code></td><td><code>"Hola"</code></td><td>Secuencia inmutable de caracteres Unicode</td></tr>
+          <tr><td>Booleano</td><td><code>bool</code></td><td><code>True</code></td><td>Valor lógico verdadero o falso</td></tr>
+          <tr><td>Ninguno</td><td><code>None</code></td><td><code>None</code></td><td>Representa la ausencia de valor</td></tr>
+          <tr><td>Lista</td><td><code>list</code></td><td><code>[1, 2, 3]</code></td><td>Colección ordenada y mutable de elementos</td></tr>
+          <tr><td>Tupla</td><td><code>tuple</code></td><td><code>(1, 2)</code></td><td>Colección ordenada e inmutable</td></tr>
+          <tr><td>Diccionario</td><td><code>dict</code></td><td><code>{"a": 1}</code></td><td>Pares clave-valor, acceso por clave</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CÓDIGO EJEMPLO -->
+    <p class="section-title">Ejemplo de Código</p>
+    <div class="code-section">
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="dots">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-y"></div>
+            <div class="dot dot-g"></div>
+          </div>
+          <span>ejemplo_python.py</span>
+          <span></span>
+        </div>
+        <pre><span class="cm"># ── Variables y tipos ────────────────────────</span>
+nombre  <span class="op">=</span> <span class="str">"Python"</span>
+version <span class="op">=</span> <span class="nm">3.12</span>
+activo  <span class="op">=</span> <span class="kw">True</span>
+
+<span class="cm"># ── Función con tipado opcional ───────────────</span>
+<span class="kw">def</span> <span class="fn">saludar</span>(nombre: <span class="fn">str</span>) <span class="op">-></span> <span class="fn">str</span>:
+    <span class="kw">return</span> <span class="str">f"Hola, {nombre}! Bienvenido a Python."</span>
+
+<span class="cm"># ── Estructura de control ─────────────────────</span>
+lenguajes <span class="op">=</span> [<span class="str">"Python"</span>, <span class="str">"C++"</span>, <span class="str">"Java"</span>, <span class="str">"Rust"</span>]
+<span class="kw">for</span> lang <span class="kw">in</span> lenguajes:
+    <span class="kw">if</span> lang <span class="op">==</span> <span class="str">"Python"</span>:
+        <span class="fn">print</span>(<span class="str">f"✓ {lang} es nuestro favorito"</span>)
+    <span class="kw">else</span>:
+        <span class="fn">print</span>(<span class="str">f"  {lang}"</span>)
+
+<span class="cm"># ── Clase (POO) ───────────────────────────────</span>
+<span class="kw">class</span> <span class="fn">Estudiante</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, nombre: <span class="fn">str</span>, grado: <span class="fn">int</span>):
+        <span class="kw">self</span>.nombre <span class="op">=</span> nombre
+        <span class="kw">self</span>.grado  <span class="op">=</span> grado
+
+    <span class="kw">def</span> <span class="fn">presentarse</span>(<span class="kw">self</span>) <span class="op">-></span> <span class="fn">str</span>:
+        <span class="kw">return</span> <span class="str">f"Soy {self.nombre}, cursando grado {self.grado}"</span>
+
+est <span class="op">=</span> <span class="fn">Estudiante</span>(<span class="str">"Ana"</span>, <span class="nm">3</span>)
+<span class="fn">print</span>(est.<span class="fn">presentarse</span>())
+</pre>
+      </div>
+    </div>
+
+    <!-- CARACTERÍSTICAS ADICIONALES -->
+    <p class="section-title">¿Por qué aprender Python?</p>
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-icon">📊</span>
+        <h3>Ciencia de Datos</h3>
+        <p>Con librerías como NumPy, Pandas y Matplotlib, Python domina el análisis y visualización de datos.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🤖</span>
+        <h3>Inteligencia Artificial</h3>
+        <p>TensorFlow, PyTorch y Scikit-learn hacen de Python el lenguaje #1 en Machine Learning.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌐</span>
+        <h3>Desarrollo Web</h3>
+        <p>Frameworks como Django y FastAPI permiten construir aplicaciones web robustas y rápidas.</p>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+</body>
+</html>
